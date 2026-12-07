@@ -1,0 +1,53 @@
+
+/* FILE: src/styles/responsive.css */
+
+/* =================================
+   SPARKLE TECHNOLOGIES
+   Global Responsive Styles
+================================= */
+
+/* Tablet */
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Accessibility: Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

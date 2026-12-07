@@ -1,0 +1,109 @@
+/* FILE: src/pages/NotFound.css */
+
+.not-found {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: #F8FAFC;
+  text-align: center;
+}
+
+.not-found-content {
+  max-width: 600px;
+}
+
+.not-found-icon {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563EB;
+  background: #DBEAFE;
+  border-radius: 24px;
+}
+
+.not-found-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #2563EB;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.not-found-content h1 {
+  margin: 0 0 18px;
+  color: #101827;
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 800;
+}
+
+.not-found-content h1 span {
+  color: #2563EB;
+}
+
+.not-found-content p {
+  max-width: 480px;
+  margin: 0 auto 30px;
+  color: #64748B;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.not-found-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.not-found-home,
+.not-found-back {
+  min-height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.not-found-home {
+  color: #FFFFFF;
+  background: #2563EB;
+  border: 1px solid #2563EB;
+}
+
+.not-found-home:hover {
+  background: #1D4ED8;
+}
+
+.not-found-back {
+  color: #101827;
+  background: transparent;
+  border: 1px solid #CBD5E1;
+}
+
+.not-found-back:hover {
+  background: #E2E8F0;
+}
+
+@media (max-width: 480px) {
+  .not-found-actions {
+    flex-direction: column;
+  }
+
+  .not-found-home,
+  .not-found-back {
+    width: 100%;
+  }
+}

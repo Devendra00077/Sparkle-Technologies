@@ -1,0 +1,40 @@
+
+:root {
+  /* Brand Colors */
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --secondary: #38BDF8;
+  --dark: #101827;
+  --dark-light: #1E293B;
+
+  /* Background Colors */
+  --white: #FFFFFF;
+  --light-bg: #F8FAFC;
+  --gray-bg: #F1F5F9;
+
+  /* Text Colors */
+  --text-dark: #101827;
+  --text-gray: #64748B;
+  --text-light: #94A3B8;
+
+  /* Border */
+  --border-color: #E2E8F0;
+
+  /* Typography */
+  --font-primary: 'Inter', sans-serif;
+
+  /* Layout */
+  --container-width: 1200px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  /* Transitions */
+  --transition: all 0.3s ease;
+}

@@ -1,0 +1,224 @@
+
+.about-hero {
+  padding: 100px 0;
+  text-align: center;
+  background: linear-gradient(120deg, #101827, #1e40af);
+}
+
+.about-hero .container {
+  max-width: 850px;
+}
+
+.about-hero span {
+  color: #7dd3fc;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.about-hero h1 {
+  margin: 22px 0;
+  color: #ffffff;
+  font-size: clamp(36px, 5vw, 55px);
+  line-height: 1.2;
+}
+
+.about-hero p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #cbd5e1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Introduction */
+
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.about-description {
+  margin: 20px 0 30px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-intro-visual {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  text-align: center;
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+  border-radius: 22px;
+}
+
+.about-intro-icon {
+  width: 100px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  border-radius: 25px;
+}
+
+.about-intro-visual h3 {
+  margin: 25px 0 8px;
+  color: #101827;
+  font-size: 25px;
+}
+
+.about-intro-visual p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Mission and Vision */
+
+.mission-section {
+  background: #f8fafc;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.mission-card {
+  padding: 40px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  transition: transform 0.3s ease;
+}
+
+.mission-card:hover {
+  transform: translateY(-5px);
+}
+
+.mission-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 14px;
+}
+
+.mission-card h2 {
+  margin: 23px 0 12px;
+  color: #101827;
+  font-size: 23px;
+}
+
+.mission-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* Core Values */
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.value-card {
+  padding: 28px 23px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+
+.value-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.07);
+  transform: translateY(-6px);
+}
+
+.value-icon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 13px;
+}
+
+.value-card h3 {
+  margin: 20px 0 10px;
+  color: #101827;
+  font-size: 18px;
+}
+
+.value-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Bottom CTA */
+
+.about-bottom-cta {
+  padding: 75px 0;
+  text-align: center;
+  background: #101827;
+}
+
+.about-bottom-cta h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: clamp(27px, 4vw, 38px);
+}
+
+.about-bottom-cta p {
+  margin-bottom: 28px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .about-intro-grid {
+    gap: 35px;
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .about-hero {
+    padding: 75px 0;
+  }
+
+  .about-intro-grid,
+  .mission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-card {
+    padding: 28px;
+  }
+}
