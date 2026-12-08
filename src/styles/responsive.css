@@ -1,53 +1,127 @@
 
-/* FILE: src/styles/responsive.css */
+/* FILE: FRONTEND/src/styles/responsive.css */
 
-/* =================================
-   SPARKLE TECHNOLOGIES
-   Global Responsive Styles
-================================= */
+/* =========================
+   LARGE TABLETS
+========================= */
 
-/* Tablet */
-@media (max-width: 1023px) {
-  html {
-    scroll-padding-top: 80px;
+@media (max-width: 1024px) {
+  .container {
+    width: calc(100% - 48px);
   }
 
-  body {
-    overflow-x: hidden;
-  }
-}
-
-/* Mobile */
-@media (max-width: 767px) {
-  html {
-    scroll-padding-top: 70px;
-  }
-
-  body {
-    font-size: 14px;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
+  .section-padding {
+    padding-top: 85px;
+    padding-bottom: 85px;
   }
 }
 
-/* Small Mobile */
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .section-padding {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  h1 {
+    letter-spacing: -1.5px;
+  }
+
+  h2 {
+    letter-spacing: -1px;
+  }
+
+  .home-page .about-grid,
+  .home-page .technology-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .home-page .services-grid,
+  .home-page .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-page .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .section-padding {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .home-page .services-grid,
+  .home-page .projects-grid,
+  .home-page .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .home-section-header {
+    display: block;
+  }
+
+  .home-page .home-section-header .section-description {
+    margin-top: 15px;
+  }
+
+  .home-page .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-page .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .home-page .technology-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-page .about-main-image {
+    height: 320px;
+  }
+
+  .home-page .project-image-wrapper {
+    height: 230px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
 @media (max-width: 380px) {
-  body {
-    overflow-x: hidden;
+  .container {
+    width: calc(100% - 28px);
   }
-}
 
-/* Accessibility: Reduce Motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .home-page .technology-list {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .home-page .section-heading {
+    font-size: 29px;
   }
 }

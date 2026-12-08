@@ -1,34 +1,59 @@
 
-.custom-button {
+/* FILE: FRONTEND/src/components/Button.css */
+
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 23px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 600;
+  min-height: 50px;
+  padding: 13px 26px;
+  border: 1px solid #e87532;
+  border-radius: 3px;
+  background: #e87532;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-align: center;
   text-decoration: none;
-  transition: all 0.25s ease;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.button-primary {
-  color: #ffffff;
-  background: #2563eb;
-}
-
-.button-primary:hover {
-  background: #1d4ed8;
+.btn:hover {
   transform: translateY(-3px);
-}
-
-.button-outline {
-  color: #2563eb;
-  background: transparent;
-  border: 1px solid #2563eb;
-}
-
-.button-outline:hover {
+  border-color: #c95d22;
+  background: #c95d22;
   color: #ffffff;
-  background: #2563eb;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffaa65;
+  outline-offset: 4px;
+}
+
+.btn-outline {
+  border-color: rgba(247, 240, 232, 0.6);
+  background: transparent;
+  color: #f7f0e8;
+}
+
+.btn-outline:hover {
+  border-color: #e87532;
+  background: #e87532;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .btn {
+    min-height: 46px;
+    padding: 12px 20px;
+    font-size: 12px;
+  }
 }

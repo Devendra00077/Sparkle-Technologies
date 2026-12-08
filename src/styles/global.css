@@ -1,17 +1,16 @@
 
-/* FILE: src/styles/global.css */
+/* FILE: FRONTEND/src/styles/global.css */
 
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+/* =========================
+   GLOBAL RESET
+========================= */
 
-/* Global Variables */
-@import url('./variables.css');
-
-/* Reset */
-* {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
@@ -20,35 +19,34 @@ html {
 }
 
 body {
-  width: 100%;
+  min-width: 320px;
   min-height: 100vh;
-  font-family: var(--font-primary);
-  background: var(--white);
-  color: var(--text-dark);
+  background: #17100d;
+  color: #f7f0e8;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
   line-height: 1.6;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Inter", sans-serif;
 }
 
-/* Typography */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: 'Poppins', sans-serif;
-  line-height: 1.2;
+button,
+input,
+textarea,
+select {
+  font-size: inherit;
 }
 
-p {
-  line-height: 1.7;
+button {
+  cursor: pointer;
 }
 
 a {
@@ -56,73 +54,204 @@ a {
   text-decoration: none;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
 img,
+picture,
+video,
 svg {
   display: block;
-}
-
-img {
   max-width: 100%;
 }
 
-ul,
-ol {
-  list-style-position: inside;
-}
-
-/* Accessibility */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.35);
-  outline-offset: 3px;
-}
-
-/* Selection */
-::selection {
-  color: #ffffff;
-  background: var(--primary);
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--light-bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
-}
-
-/* Responsive Images */
 img {
   height: auto;
 }
 
-/* Small Screens */
-@media (max-width: 767px) {
-  html {
-    scroll-padding-top: 75px;
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.8;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* =========================
+   TEXT SELECTION
+========================= */
+
+::selection {
+  background: #e87532;
+  color: #ffffff;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #17100d;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #17100d;
+  border-radius: 20px;
+  background: #805035;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e87532;
+}
+
+/* =========================
+   COMMON CONTAINER
+========================= */
+
+.container {
+  width: min(1200px, calc(100% - 48px));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* =========================
+   COMMON BUTTON
+========================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 25px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: #e87532;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: center;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: #c95d22;
+}
+
+.btn-outline {
+  border-color: rgba(247, 240, 232, 0.55);
+  background: transparent;
+  color: #f7f0e8;
+}
+
+.btn-outline:hover {
+  border-color: #e87532;
+  background: #e87532;
+  color: #ffffff;
+}
+
+/* =========================
+   COMMON SECTION SPACING
+========================= */
+
+.section-padding {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid rgba(247, 240, 232, 0.2);
+  border-radius: 3px;
+  outline: none;
+  background: #281811;
+  color: #f7f0e8;
+  padding: 13px 15px;
+  transition: border-color 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #e87532;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9d8c80;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+:focus-visible {
+  outline: 2px solid #e87532;
+  outline-offset: 4px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 36px, 1200px);
+  }
+
+  .section-padding {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

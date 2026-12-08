@@ -1,228 +1,208 @@
 
-.site-header {
-  width: 100%;
+/* File: FRONTEND/src/components/Navbar.css */
+/* Last Updated: 08 December 2026 */
+
+.site-navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid #e2e8f0;
-  backdrop-filter: blur(14px);
+  width: 100%;
+  background: rgba(23, 16, 13, 0.97);
+  border-bottom: 1px solid rgba(247, 240, 232, 0.1);
+  backdrop-filter: blur(15px);
 }
 
-.navbar {
-  max-width: 1200px;
+.navbar-container {
+  width: min(1400px, calc(100% - 40px));
   min-height: 82px;
-  margin: 0 auto;
-  padding: 0 24px;
+  margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
 }
 
 .navbar-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #101827;
+  flex-shrink: 0;
+  gap: 12px;
+  color: #f7f0e8;
   text-decoration: none;
 }
 
-.logo-icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
+.logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  background: #e87532;
   color: #ffffff;
-  background: linear-gradient(135deg, #2563eb, #38bdf8);
-  border-radius: 13px;
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
 }
 
 .logo-text {
-  font-size: 21px;
+  display: flex;
+  flex-direction: column;
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: 1.2px;
-  line-height: 1.1;
+  letter-spacing: 1.5px;
+  line-height: 1.2;
 }
 
 .logo-text small {
-  display: block;
   margin-top: 4px;
+  color: #b9aaa0;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 3px;
-  color: #64748b;
 }
 
-.navbar-menu {
+.navbar-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  justify-content: flex-end;
+  gap: clamp(12px, 1.5vw, 23px);
 }
 
-.nav-item {
-  position: relative;
-}
-
-.nav-link {
+.navbar-links > a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 12px 0;
-  color: #334155;
-  font-size: 14px;
+  color: #d8cbc2;
+  font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
-.nav-link:hover {
-  color: #2563eb;
+.navbar-links > a:hover,
+.navbar-links > a.active {
+  color: #e87532;
 }
 
-.dropdown-menu {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: -18px;
-  width: 245px;
-  padding: 10px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.12);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition: all 0.25s ease;
-}
-
-.has-dropdown:hover .dropdown-menu,
-.has-dropdown:focus-within .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.dropdown-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px;
-  color: #475569;
-  font-size: 13px;
-  text-decoration: none;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-}
-
-.dropdown-link:hover {
-  color: #2563eb;
-  background: #eff6ff;
-}
-
-.navbar-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 20px;
+.navbar-links .navbar-contact-link {
+  min-height: 42px;
+  padding: 0 15px;
+  background: #e87532;
   color: #ffffff;
-  background: #2563eb;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.25s ease;
+  border-radius: 5px;
+  transition: background 0.25s ease;
 }
 
-.navbar-cta:hover {
-  background: #1d4ed8;
-  transform: translateY(-2px);
+.navbar-links .navbar-contact-link:hover {
+  background: #c95d22;
+  color: #ffffff;
 }
 
-.mobile-menu-button {
+.navbar-menu-toggle {
   display: none;
-  padding: 8px;
-  color: #101827;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(247, 240, 232, 0.2);
   background: transparent;
-  border: none;
+  color: #f7f0e8;
   cursor: pointer;
 }
 
-@media (max-width: 1023px) {
-  .navbar-menu {
-    position: absolute;
-    top: 82px;
-    left: 0;
-    right: 0;
-    display: none;
-    align-items: stretch;
-    gap: 5px;
-    padding: 20px 24px 25px;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-    box-shadow: 0 15px 25px rgba(15, 23, 42, 0.08);
+/* SMALL DESKTOP AND TABLET */
+
+@media (max-width: 1100px) {
+  .navbar-container {
+    width: calc(100% - 32px);
+    gap: 14px;
   }
 
-  .navbar-menu.active {
-    display: flex;
-    flex-direction: column;
+  .navbar-links {
+    gap: 12px;
   }
 
-  .nav-link {
-    width: 100%;
-    justify-content: space-between;
-    padding: 13px 0;
-  }
-
-  .dropdown-menu {
-    position: static;
-    display: none;
-    width: 100%;
-    padding: 5px 10px;
-    border: none;
-    box-shadow: none;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-
-  .dropdown-menu.dropdown-open {
-    display: block;
-  }
-
-  .has-dropdown:hover .dropdown-menu {
-    display: none;
-  }
-
-  .has-dropdown:hover .dropdown-menu.dropdown-open {
-    display: block;
-  }
-
-  .navbar-cta {
-    justify-content: center;
-    margin-top: 10px;
-  }
-
-  .mobile-menu-button {
-    display: block;
-  }
-}
-
-@media (max-width: 480px) {
-  .navbar {
-    min-height: 72px;
-    padding: 0 16px;
-  }
-
-  .navbar-menu {
-    top: 72px;
+  .navbar-links > a {
+    font-size: 11px;
   }
 
   .logo-text {
-    font-size: 18px;
+    font-size: 15px;
+  }
+}
+
+/* MOBILE MENU */
+
+@media (max-width: 900px) {
+  .navbar-container {
+    min-height: 72px;
+    width: calc(100% - 36px);
   }
 
-  .logo-icon {
-    width: 40px;
-    height: 40px;
+  .navbar-menu-toggle {
+    display: flex;
   }
+
+  .navbar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    padding: 12px 22px 22px;
+    border-top: 1px solid rgba(247, 240, 232, 0.08);
+    background: #17100d;
+  }
+
+  .navbar-links.active {
+    display: flex;
+  }
+
+  .navbar-links > a {
+    padding: 15px 5px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(247, 240, 232, 0.08);
+  }
+
+  .navbar-links .navbar-contact-link {
+    justify-content: center;
+    margin-top: 15px;
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-container {
+    width: calc(100% - 28px);
+  }
+
+  .logo-text {
+    font-size: 15px;
+  }
+}
+
+
+/* File: FRONTEND/src/components/Navbar.css */
+/* Logo Styling - Last Updated: 08 December 2026 */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.navbar-logo img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+  border-radius: 100px;
 }

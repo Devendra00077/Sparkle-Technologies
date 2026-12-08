@@ -1,19 +1,30 @@
 
-import "./SectionTitle.css";
+/* FILE: FRONTEND/src/components/SectionTitle.jsx */
 
-export default function SectionTitle({
+const SectionTitle = ({
   eyebrow,
   title,
   description,
-  align = "center",
-}) {
+  centered = false,
+  className = "",
+}) => {
   return (
-    <div className={`section-title section-${align}`}>
-      {eyebrow && <span className="section-eyebrow">{eyebrow}</span>}
+    <div
+      className={`section-title ${
+        centered ? "section-title-centered" : ""
+      } ${className}`}
+    >
+      {eyebrow && (
+        <span className="section-title-eyebrow">
+          {eyebrow}
+        </span>
+      )}
 
-      <h2>{title}</h2>
+      {title && <h2>{title}</h2>}
 
       {description && <p>{description}</p>}
     </div>
   );
-}
+};
+
+export default SectionTitle;

@@ -1,128 +1,197 @@
 
+import { Link } from "react-router-dom";
 import {
+  ArrowRight,
   Target,
   Eye,
+  Heart,
   Lightbulb,
   ShieldCheck,
   Users,
+  Code2,
   Rocket,
+  CheckCircle2,
 } from "lucide-react";
-
-import SectionTitle from "../components/SectionTitle";
-import Button from "../components/Button";
-
 import "./About.css";
 
 const values = [
   {
     icon: Lightbulb,
-    title: "Innovation",
-    description: "We explore new ideas and technologies to create smarter solutions.",
+    title: "Innovation First",
+    description:
+      "We embrace new ideas and modern technologies to create smarter digital solutions.",
   },
   {
     icon: ShieldCheck,
-    title: "Quality",
-    description: "We focus on reliable, secure and high-quality digital products.",
+    title: "Quality & Trust",
+    description:
+      "We focus on reliable solutions, transparent communication, and long-term partnerships.",
   },
   {
     icon: Users,
-    title: "Collaboration",
-    description: "We believe great results come from teamwork and communication.",
+    title: "Client Focused",
+    description:
+      "Your goals guide our process. We work closely with you at every stage of the journey.",
   },
   {
     icon: Rocket,
-    title: "Growth",
-    description: "We build solutions that support long-term business growth.",
+    title: "Continuous Growth",
+    description:
+      "We keep learning, improving, and adapting to help businesses move forward.",
   },
 ];
 
-export default function About() {
+const strengths = [
+  "Solutions designed around your business goals",
+  "Modern and scalable technology",
+  "Clear communication throughout the project",
+  "Focus on quality, performance, and user experience",
+];
+
+function About() {
   return (
     <main className="about-page">
+      {/* Hero */}
       <section className="about-hero">
-        <div className="container">
-          <span>ABOUT SPARKLE TECHNOLOGIES</span>
-          <h1>Technology With Purpose. Innovation With Impact.</h1>
+        <div className="about-hero-overlay" />
+        <div className="about-container about-hero-content">
+          <span className="about-eyebrow">ABOUT SPARKLE TECHNOLOGIES</span>
+          <h1>
+            Building Digital Experiences
+            <span> That Move Businesses Forward.</span>
+          </h1>
           <p>
-            We transform business ideas into meaningful digital
-            experiences through technology and creativity.
+            We combine creativity, technology, and strategy to help businesses
+            transform ideas into meaningful digital solutions.
           </p>
+          <div className="about-hero-actions">
+            <Link to="/contact" className="about-btn about-btn-primary">
+              Let's Talk <ArrowRight size={18} />
+            </Link>
+            <Link to="/services" className="about-btn about-btn-outline">
+              Explore Services
+            </Link>
+          </div>
         </div>
+        <div className="about-hero-decoration" />
       </section>
 
-      <section className="about-intro section-padding">
-        <div className="container about-intro-grid">
-          <div>
-            <SectionTitle
-              eyebrow="WHO WE ARE"
-              title="Building Digital Solutions For Tomorrow"
-              description="Sparkle Technologies is a technology-focused company concept dedicated to helping businesses build their digital presence and solve real-world challenges."
-              align="left"
+      {/* Introduction */}
+      <section className="about-section about-intro">
+        <div className="about-container about-intro-grid">
+          <div className="about-intro-image">
+            <img
+              src="/images/about.jpg"
+              alt="Sparkle Technologies digital innovation"
             />
-
-            <p className="about-description">
-              From web development to modern digital experiences,
-              our approach combines creativity, technology and
-              a commitment to delivering meaningful results.
-            </p>
-
-            <Button href="/contact">Work With Us</Button>
+            <div className="about-image-caption">
+              <Code2 size={24} />
+              <span>Technology with Purpose</span>
+            </div>
           </div>
 
-          <div className="about-intro-visual">
-            <div className="about-intro-icon">
-              <Lightbulb size={55} />
-            </div>
-            <h3>Ideas Into Reality</h3>
-            <p>Creating technology that makes a difference.</p>
+          <div className="about-intro-content">
+            <span className="about-eyebrow">WHO WE ARE</span>
+            <h2>
+              Turning Ambitious Ideas Into
+              <span> Digital Reality.</span>
+            </h2>
+            <p>
+              Sparkle Technologies is focused on building digital experiences
+              that help businesses grow, connect with customers, and adapt to
+              an evolving digital world.
+            </p>
+            <p>
+              From websites and applications to custom software and modern
+              digital solutions, we bring thoughtful design and technology
+              together to solve real business challenges.
+            </p>
+
+            <ul className="about-check-list">
+              {strengths.map((item) => (
+                <li key={item}>
+                  <CheckCircle2 size={19} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <Link to="/contact" className="about-text-link">
+              Start a Conversation <ArrowRight size={17} />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="mission-section section-padding">
-        <div className="container mission-grid">
-          <article className="mission-card">
-            <div className="mission-icon">
-              <Target size={30} />
-            </div>
-            <h2>Our Mission</h2>
+      {/* Mission and Vision */}
+      <section className="about-section about-mission-section">
+        <div className="about-container">
+          <div className="about-section-heading">
+            <span className="about-eyebrow">OUR PURPOSE</span>
+            <h2>
+              What Drives <span>Us Forward</span>
+            </h2>
             <p>
-              To deliver innovative, reliable and user-focused
-              digital solutions that help businesses achieve
-              their goals.
+              Our purpose is simple: make technology useful, accessible, and
+              meaningful for every business we work with.
             </p>
-          </article>
+          </div>
 
-          <article className="mission-card">
-            <div className="mission-icon">
-              <Eye size={30} />
-            </div>
-            <h2>Our Vision</h2>
-            <p>
-              To become a trusted technology partner by creating
-              meaningful digital experiences and embracing
-              continuous innovation.
-            </p>
-          </article>
+          <div className="about-purpose-grid">
+            <article className="about-purpose-card">
+              <div className="about-purpose-icon">
+                <Target size={28} />
+              </div>
+              <span className="about-card-label">OUR MISSION</span>
+              <h3>Creating Meaningful Digital Solutions</h3>
+              <p>
+                To deliver thoughtful, reliable, and scalable technology
+                solutions that solve business challenges and create lasting
+                value for our clients.
+              </p>
+            </article>
+
+            <article className="about-purpose-card about-purpose-card-accent">
+              <div className="about-purpose-icon">
+                <Eye size={28} />
+              </div>
+              <span className="about-card-label">OUR VISION</span>
+              <h3>Making Innovation Work for Everyone</h3>
+              <p>
+                To become a trusted technology partner known for creativity,
+                quality, and helping businesses confidently embrace the
+                digital future.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section className="values-section section-padding">
-        <div className="container">
-          <SectionTitle
-            eyebrow="WHAT DRIVES US"
-            title="Our Core Values"
-            description="The principles that guide our thinking, decisions and work."
-          />
+      {/* Values */}
+      <section className="about-section about-values-section">
+        <div className="about-container">
+          <div className="about-section-heading">
+            <span className="about-eyebrow">WHAT WE BELIEVE IN</span>
+            <h2>
+              The Values Behind <span>Our Work</span>
+            </h2>
+            <p>
+              The principles that shape our decisions, relationships, and
+              every solution we create.
+            </p>
+          </div>
 
-          <div className="values-grid">
-            {values.map((value) => {
+          <div className="about-values-grid">
+            {values.map((value, index) => {
               const Icon = value.icon;
 
               return (
-                <article className="value-card" key={value.title}>
-                  <div className="value-icon">
-                    <Icon size={27} />
+                <article className="about-value-card" key={value.title}>
+                  <div className="about-value-top">
+                    <div className="about-value-icon">
+                      <Icon size={25} />
+                    </div>
+                    <span>0{index + 1}</span>
                   </div>
                   <h3>{value.title}</h3>
                   <p>{value.description}</p>
@@ -133,13 +202,64 @@ export default function About() {
         </div>
       </section>
 
-      <section className="about-bottom-cta">
-        <div className="container">
-          <h2>Have an Idea? Let's Make It Happen.</h2>
-          <p>Let's work together to create something meaningful.</p>
-          <Button href="/contact">Contact Our Team</Button>
+      {/* Approach */}
+      <section className="about-section about-approach-section">
+        <div className="about-container about-approach-grid">
+          <div className="about-approach-content">
+            <span className="about-eyebrow">HOW WE WORK</span>
+            <h2>
+              A Thoughtful Approach to
+              <span> Every Challenge.</span>
+            </h2>
+            <p>
+              Great digital products begin with understanding. We take time to
+              learn about your goals, plan the right approach, and build
+              solutions with care.
+            </p>
+            <Link to="/services" className="about-btn about-btn-primary">
+              Discover Our Services <ArrowRight size={18} />
+            </Link>
+          </div>
+
+          <div className="about-approach-visual">
+            <div className="about-approach-orbit orbit-one" />
+            <div className="about-approach-orbit orbit-two" />
+            <div className="about-approach-center">
+              <Heart size={42} />
+              <span>Built With Purpose</span>
+            </div>
+            <div className="about-floating-icon floating-one">
+              <Lightbulb size={23} />
+            </div>
+            <div className="about-floating-icon floating-two">
+              <Code2 size={23} />
+            </div>
+            <div className="about-floating-icon floating-three">
+              <Rocket size={23} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="about-cta-section">
+        <div className="about-container about-cta-content">
+          <span className="about-eyebrow">LET'S BUILD SOMETHING GREAT</span>
+          <h2>
+            Have an Idea?
+            <span> Let's Make It Happen.</span>
+          </h2>
+          <p>
+            Tell us what you are planning. Let's explore how the right
+            technology can bring your vision to life.
+          </p>
+          <Link to="/contact" className="about-btn about-btn-light">
+            Get in Touch <ArrowRight size={18} />
+          </Link>
         </div>
       </section>
     </main>
   );
 }
+
+export default About;

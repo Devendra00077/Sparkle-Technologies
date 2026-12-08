@@ -1,134 +1,86 @@
 
-// FILE: src/components/Footer.jsx
+/* FILE: FRONTEND/src/components/Footer.jsx */
 
-import { Link } from "react-router-dom";
-
-import {
-  Sparkles,
-  ArrowUpRight,
-  Mail,
-  Phone,
-  MapPin
-} from "lucide-react";
-
-import {
-  FaGithub,
-  FaLinkedin,
-  FaInstagram
-} from "react-icons/fa";
-
+import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
 import "./Footer.css";
 
-const services = [
-  "Web Development",
-  "Mobile App Development",
-  "UI/UX Design",
-  "Cloud Solutions",
-];
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
 
-const quickLinks = [
-  { name: "Home", link: "/" },
-  { name: "About Us", link: "/about" },
-  { name: "Our Projects", link: "/projects" },
-  { name: "Contact Us", link: "/contact" },
-];
-
-export default function Footer() {
   return (
     <footer className="site-footer">
-
-      <div className="footer-main container">
-
-        <div className="footer-brand">
-          <Link to="/" className="footer-logo">
-            <span className="footer-logo-icon">
-              <Sparkles size={25} />
-            </span>
-
-            <span>
-              SPARKLE
-              <small>TECHNOLOGIES</small>
-            </span>
-          </Link>
-
-          <p>
-            Turning Ideas Into Digital Reality. We build innovative
-            digital solutions that help businesses grow.
-          </p>
-
-          <div className="footer-socials">
-            <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noreferrer">
-              <FaLinkedin size={18} />
+      <div className="footer-container">
+        <div className="footer-main">
+          <div className="footer-brand">
+            <a href="/" className="footer-logo">
+              <span className="footer-logo-mark">S</span>
+              <span>
+                SPARKLE
+                <small>TECHNOLOGIES</small>
+              </span>
             </a>
 
-            <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noreferrer">
-              <FaInstagram size={18} />
+            <p>
+              Turning ideas into digital reality through
+              innovative technology and creative solutions.
+            </p>
+
+            <a href="#contact" className="footer-cta">
+              Let's work together <ArrowUpRight size={17} />
+            </a>
+          </div>
+
+          <div className="footer-links">
+            <h3>Quick Links</h3>
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/services">Services</a>
+            <a href="/projects">Projects</a>
+            <a href="/careers">Careers</a>
+          </div>
+
+          <div className="footer-links">
+            <h3>Our Services</h3>
+            <a href="/services">Web Development</a>
+            <a href="/services">App Development</a>
+            <a href="/services">Software Solutions</a>
+            <a href="/services">UI/UX Design</a>
+            <a href="/services">Cloud Solutions</a>
+          </div>
+
+          <div className="footer-contact">
+            <h3>Get In Touch</h3>
+
+            <a href="#contact">
+              <Mail size={17} />
+              <span>Contact Us</span>
             </a>
 
-            <a href="https://github.com/" aria-label="GitHub" target="_blank" rel="noreferrer">
-              <FaGithub size={18} />
+            <a href="#contact">
+              <Phone size={17} />
+              <span>Let's Connect</span>
+            </a>
+
+            <a href="#contact">
+              <MapPin size={17} />
+              <span>Visit Our Office</span>
             </a>
           </div>
         </div>
 
-        <div className="footer-column">
-          <h3>Quick Links</h3>
-
-          {quickLinks.map((item) => (
-            <Link to={item.link} key={item.name}>
-              {item.name}
-            </Link>
-          ))}
-        </div>
-
-        <div className="footer-column">
-          <h3>Our Services</h3>
-
-          {services.map((service) => (
-            <Link to="/services" key={service}>
-              {service}
-            </Link>
-          ))}
-        </div>
-
-        <div className="footer-column footer-contact">
-          <h3>Get In Touch</h3>
-
-          <a href="mailto:hello@sparkletechnologies.com">
-            <Mail size={17} />
-            hello@sparkletechnologies.com
-          </a>
-
-          <a href="tel:+910000000000">
-            <Phone size={17} />
-            +91 00000 00000
-          </a>
-
+        <div className="footer-bottom">
           <p>
-            <MapPin size={17} />
-            India
+            © {currentYear} Sparkle Technologies. All rights reserved.
           </p>
 
-          <Link to="/contact" className="footer-contact-link">
-            Let's discuss your project
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-
-      </div>
-
-      <div className="footer-bottom container">
-        <p>
-          © {new Date().getFullYear()} Sparkle Technologies.
-          All rights reserved.
-        </p>
-
-        <div>
-          <Link to="/privacy-policy">Privacy Policy</Link>
-          <Link to="/terms">Terms & Conditions</Link>
+          <div className="footer-legal-links">
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms & Conditions</a>
+          </div>
         </div>
       </div>
-
     </footer>
   );
-}
+};
+
+export default Footer;

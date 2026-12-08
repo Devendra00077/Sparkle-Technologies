@@ -1,109 +1,199 @@
-/* FILE: src/pages/NotFound.css */
 
-.not-found {
-  min-height: 75vh;
+/* File: FRONTEND/src/pages/NotFound.css */
+/* Last Updated: 08 December 2026 */
+
+.notfound-page {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 80px 20px;
-  background: #F8FAFC;
+  min-height: 85vh;
+  padding: 90px 24px;
+  overflow: hidden;
+  color: #f7eee5;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(196, 91, 43, 0.1),
+      transparent 40%
+    ),
+    #160f0c;
+}
+
+.notfound-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #d76b36;
+  filter: blur(120px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.notfound-glow-one {
+  top: -180px;
+  left: -120px;
+}
+
+.notfound-glow-two {
+  right: -130px;
+  bottom: -180px;
+}
+
+.notfound-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
   text-align: center;
 }
 
-.not-found-content {
-  max-width: 600px;
-}
-
-.not-found-icon {
-  width: 85px;
-  height: 85px;
-  margin: 0 auto 25px;
+.notfound-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #2563EB;
-  background: #DBEAFE;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 25px;
+  color: #f18b51;
+  background: rgba(217, 105, 55, 0.12);
+  border: 1px solid rgba(217, 105, 55, 0.3);
   border-radius: 24px;
 }
 
-.not-found-label {
+.notfound-label {
   display: inline-block;
-  margin-bottom: 15px;
-  color: #2563EB;
-  font-size: 14px;
+  color: #e58a55;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
-.not-found-content h1 {
-  margin: 0 0 18px;
-  color: #101827;
-  font-size: clamp(38px, 6vw, 64px);
+.notfound-content h1 {
+  margin: 12px 0 5px;
+  color: #fff6ed;
+  font-size: clamp(110px, 22vw, 190px);
   font-weight: 800;
+  line-height: 1;
+  letter-spacing: -10px;
 }
 
-.not-found-content h1 span {
-  color: #2563EB;
+.notfound-content h1 span {
+  color: #df743f;
 }
 
-.not-found-content p {
-  max-width: 480px;
-  margin: 0 auto 30px;
-  color: #64748B;
-  font-size: 16px;
+.notfound-content h2 {
+  margin: 20px 0 14px;
+  color: #fff4e9;
+  font-size: clamp(23px, 4vw, 32px);
+  font-weight: 650;
+}
+
+.notfound-content > p {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #bba99d;
+  font-size: 15px;
   line-height: 1.8;
 }
 
-.not-found-actions {
+.notfound-actions {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 15px;
   flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
 }
 
-.not-found-home,
-.not-found-back {
-  min-height: 48px;
-  padding: 0 22px;
+.notfound-home-btn,
+.notfound-back-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  border-radius: 8px;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 23px;
+  border-radius: 9px;
+  font-family: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 650;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: 0.25s ease;
 }
 
-.not-found-home {
-  color: #FFFFFF;
-  background: #2563EB;
-  border: 1px solid #2563EB;
+.notfound-home-btn {
+  color: #fff;
+  background: #c65d32;
+  border: 1px solid #c65d32;
 }
 
-.not-found-home:hover {
-  background: #1D4ED8;
+.notfound-home-btn:hover {
+  background: #e07845;
+  border-color: #e07845;
+  transform: translateY(-3px);
 }
 
-.not-found-back {
-  color: #101827;
+.notfound-back-btn {
+  color: #f2e5d9;
   background: transparent;
-  border: 1px solid #CBD5E1;
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.not-found-back:hover {
-  background: #E2E8F0;
+.notfound-back-btn:hover {
+  color: #f18b51;
+  border-color: #d76b36;
+  transform: translateY(-3px);
 }
 
-@media (max-width: 480px) {
-  .not-found-actions {
+.notfound-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 85px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notfound-bottom span:first-child {
+  color: #e58a55;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 3px;
+}
+
+.notfound-bottom span:last-child {
+  color: #907d70;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .notfound-page {
+    min-height: 80vh;
+    padding: 75px 20px;
+  }
+
+  .notfound-content h1 {
+    letter-spacing: -6px;
+  }
+
+  .notfound-content > p {
+    font-size: 14px;
+  }
+
+  .notfound-actions {
     flex-direction: column;
   }
 
-  .not-found-home,
-  .not-found-back {
+  .notfound-home-btn,
+  .notfound-back-btn {
     width: 100%;
+    max-width: 260px;
+  }
+
+  .notfound-bottom {
+    margin-top: 65px;
   }
 }

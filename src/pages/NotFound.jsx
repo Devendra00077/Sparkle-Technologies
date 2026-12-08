@@ -1,43 +1,59 @@
-// FILE: src/pages/NotFound.jsx
 
+// File: FRONTEND/src/pages/NotFound.jsx
+// Last Updated: 08 December 2026
+
+import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Home, SearchX } from "lucide-react";
 import "./NotFound.css";
 
-export default function NotFound() {
+const NotFound = () => {
   return (
-    <section className="not-found">
-      <div className="not-found-content">
-        <div className="not-found-icon">
-          <SearchX size={42} />
+    <main className="notfound-page">
+      <div className="notfound-glow notfound-glow-one" />
+      <div className="notfound-glow notfound-glow-two" />
+
+      <div className="notfound-content">
+        <div className="notfound-icon">
+          <SearchX size={38} />
         </div>
 
-        <span className="not-found-label">ERROR 404</span>
+        <span className="notfound-label">OOPS! PAGE NOT FOUND</span>
 
         <h1>
-          Page Not <span>Found</span>
+          4<span>0</span>4
         </h1>
 
+        <h2>Looks like you're lost in space.</h2>
+
         <p>
-          Sorry! The page you're looking for doesn't exist or
-          may have been moved.
+          The page you're looking for doesn't exist, may have been moved,
+          or is temporarily unavailable. Let's get you back on track.
         </p>
 
-        <div className="not-found-actions">
-          <Link to="/" className="not-found-home">
+        <div className="notfound-actions">
+          <Link to="/" className="notfound-home-btn">
             <Home size={18} />
             Back to Home
           </Link>
 
           <button
-            className="not-found-back"
+            type="button"
+            className="notfound-back-btn"
             onClick={() => window.history.back()}
           >
             <ArrowLeft size={18} />
             Go Back
           </button>
         </div>
+
+        <div className="notfound-bottom">
+          <span>SPARKLE TECHNOLOGIES</span>
+          <span>Ideas into Digital Reality.</span>
+        </div>
       </div>
-    </section>
+    </main>
   );
-}
+};
+
+export default NotFound;

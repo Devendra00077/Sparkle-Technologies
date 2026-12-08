@@ -1,24 +1,37 @@
 
-// FILE: src/components/Button.jsx
+/* FILE: FRONTEND/src/components/Button.jsx */
 
-import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
-import "./Button.css";
-
-export default function Button({
+const Button = ({
   children,
-  href = "/contact",
+  href,
   variant = "primary",
-  showIcon = true,
-}) {
+  className = "",
+  type = "button",
+  onClick,
+  ...props
+}) => {
+  const buttonClass = `btn ${
+    variant === "outline" ? "btn-outline" : ""
+  } ${className}`.trim();
+
+  if (href) {
+    return (
+      <a href={href} className={buttonClass} {...props}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <Link
-      to={href}
-      className={`custom-button button-${variant}`}
+    <button
+      type={type}
+      className={buttonClass}
+      onClick={onClick}
+      {...props}
     >
       {children}
-
-      {showIcon && <ArrowUpRight size={18} />}
-    </Link>
+    </button>
   );
-}
+};
+
+export default Button;

@@ -1,108 +1,121 @@
 
-{/* FILE: src/pages/Industries.jsx */}
+// File: FRONTEND/src/pages/Industries.jsx
+// Last Updated: 08 December 2026
 
+import { Link } from "react-router-dom";
 import {
   ShoppingCart,
   HeartPulse,
   GraduationCap,
   Landmark,
-  Truck,
   Factory,
   Plane,
   Building2,
-  ArrowUpRight,
+  Truck,
+  ArrowRight,
+  CheckCircle2,
 } from "lucide-react";
-
-import SectionTitle from "../components/SectionTitle";
-import Button from "../components/Button";
 import "./Industries.css";
 
 const industries = [
   {
     icon: ShoppingCart,
-    title: "E-Commerce & Retail",
+    title: "Retail & E-commerce",
     description:
-      "Digital shopping platforms, inventory systems and customer experiences.",
-    solutions: ["Online Stores", "Payment Integration", "Inventory Management"],
+      "Digital storefronts and online shopping experiences that help businesses reach more customers and simplify sales.",
+    solutions: ["E-commerce Websites", "Payment Integration", "Inventory Systems"],
   },
   {
     icon: HeartPulse,
     title: "Healthcare",
     description:
-      "Digital solutions that help healthcare providers improve their services.",
-    solutions: ["Healthcare Websites", "Appointment Systems", "Patient Portals"],
+      "Technology solutions that support healthcare providers with better digital experiences and efficient operations.",
+    solutions: ["Healthcare Portals", "Appointment Systems", "Patient Management"],
   },
   {
     icon: GraduationCap,
     title: "Education",
     description:
-      "Technology solutions for modern learning and educational institutions.",
-    solutions: ["Learning Platforms", "Student Portals", "Management Systems"],
+      "Modern learning platforms that make education more accessible, engaging, and manageable.",
+    solutions: ["Learning Platforms", "Student Portals", "Online Assessments"],
   },
   {
     icon: Landmark,
     title: "Finance & Banking",
     description:
-      "Secure and efficient digital experiences for financial services.",
-    solutions: ["Finance Dashboards", "Business Portals", "Data Management"],
-  },
-  {
-    icon: Truck,
-    title: "Logistics",
-    description:
-      "Digital tools for managing deliveries, operations and transportation.",
-    solutions: ["Tracking Systems", "Fleet Management", "Logistics Platforms"],
+      "Reliable digital tools designed to simplify financial workflows and improve customer experiences.",
+    solutions: ["Financial Dashboards", "Business Automation", "Secure Portals"],
   },
   {
     icon: Factory,
     title: "Manufacturing",
     description:
-      "Technology solutions to support industrial processes and operations.",
-    solutions: ["ERP Solutions", "Inventory Systems", "Business Dashboards"],
+      "Smart software solutions that help streamline operations, manage resources, and improve productivity.",
+    solutions: ["Process Management", "Inventory Software", "Reporting Systems"],
   },
   {
     icon: Plane,
     title: "Travel & Hospitality",
     description:
-      "Digital platforms for bookings, customer service and travel experiences.",
+      "Digital experiences that simplify bookings, customer interactions, and travel-related services.",
     solutions: ["Booking Platforms", "Travel Websites", "Customer Portals"],
   },
   {
     icon: Building2,
     title: "Real Estate",
     description:
-      "Modern digital platforms for property discovery and management.",
-    solutions: ["Property Portals", "Listing Platforms", "CRM Systems"],
+      "Digital platforms that make property discovery, lead management, and business operations easier.",
+    solutions: ["Property Portals", "Lead Management", "Listing Websites"],
+  },
+  {
+    icon: Truck,
+    title: "Logistics & Transportation",
+    description:
+      "Connected digital systems that support tracking, coordination, and efficient delivery operations.",
+    solutions: ["Tracking Systems", "Fleet Management", "Operations Dashboards"],
   },
 ];
 
-export default function Industries() {
+const benefits = [
+  "Solutions aligned with your business goals",
+  "Scalable technology for future growth",
+  "User-friendly digital experiences",
+  "Reliable development and ongoing support",
+];
+
+function Industries() {
   return (
     <main className="industries-page">
       <section className="industries-hero">
-        <div className="container">
-          <span className="section-eyebrow">INDUSTRIES WE SERVE</span>
-
+        <div className="industries-container industries-hero-content">
+          <span className="industries-eyebrow">INDUSTRIES WE SERVE</span>
           <h1>
-            Digital Solutions for <span>Every Industry.</span>
+            Technology That Moves
+            <span> Every Industry Forward.</span>
           </h1>
-
           <p>
-            We help businesses across different industries use technology
-            to improve operations, customer experiences and growth.
+            Every industry has different challenges. We create thoughtful
+            digital solutions that help businesses work smarter, serve
+            customers better, and grow with confidence.
           </p>
-
-          <Button href="/contact">Discuss Your Industry Needs</Button>
+          <Link to="/contact" className="industries-btn">
+            Explore a Solution <ArrowRight size={18} />
+          </Link>
         </div>
+        <div className="industries-hero-orb industries-orb-one" />
+        <div className="industries-hero-orb industries-orb-two" />
       </section>
 
-      <section className="industries-section section-padding">
-        <div className="container">
-          <SectionTitle
-            eyebrow="OUR INDUSTRY FOCUS"
-            title="Industries We Work With"
-            description="Explore how our technology services can support different business sectors."
-          />
+      <section className="industries-list-section">
+        <div className="industries-container">
+          <div className="industries-section-heading">
+            <span className="industries-eyebrow">OUR EXPERTISE</span>
+            <h2>Industries We Work With</h2>
+            <p>
+              We bring technology and business understanding together to
+              create solutions for a wide range of industries.
+            </p>
+          </div>
 
           <div className="industries-grid">
             {industries.map((industry) => {
@@ -111,22 +124,21 @@ export default function Industries() {
               return (
                 <article className="industry-card" key={industry.title}>
                   <div className="industry-icon">
-                    <Icon size={26} />
+                    <Icon size={28} />
                   </div>
-
                   <h3>{industry.title}</h3>
                   <p>{industry.description}</p>
-
                   <div className="industry-solutions">
-                    <h4>Possible Solutions</h4>
-
                     {industry.solutions.map((solution) => (
                       <span key={solution}>
-                        <ArrowUpRight size={14} />
+                        <CheckCircle2 size={14} />
                         {solution}
                       </span>
                     ))}
                   </div>
+                  <Link to="/contact" className="industry-link">
+                    Discuss Your Needs <ArrowRight size={16} />
+                  </Link>
                 </article>
               );
             })}
@@ -134,19 +146,50 @@ export default function Industries() {
         </div>
       </section>
 
-      <section className="industries-cta">
-        <div className="container">
-          <h2>Your Industry. Our Technology.</h2>
-          <p>
-            Tell us about your business challenges and let's explore
-            the right digital solution.
-          </p>
+      <section className="industries-benefits-section">
+        <div className="industries-container industries-benefits-layout">
+          <div className="industries-benefits-copy">
+            <span className="industries-eyebrow">WHY WORK WITH US</span>
+            <h2>Built Around Your Business. Designed for What's Next.</h2>
+            <p>
+              We don't believe in one-size-fits-all technology. We take time
+              to understand your business and build solutions that support
+              your specific needs.
+            </p>
+            <Link to="/about" className="industries-btn">
+              Know More About Us <ArrowRight size={18} />
+            </Link>
+          </div>
 
-          <Button href="/contact" variant="outline">
-            Start a Conversation
-          </Button>
+          <div className="industries-benefits-list">
+            {benefits.map((benefit, index) => (
+              <div className="industry-benefit" key={benefit}>
+                <span className="industry-benefit-number">
+                  0{index + 1}
+                </span>
+                <span>{benefit}</span>
+                <CheckCircle2 size={20} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="industries-cta-section">
+        <div className="industries-container industries-cta-content">
+          <span className="industries-eyebrow">LET'S WORK TOGETHER</span>
+          <h2>Let's Build the Right Digital Solution for Your Industry.</h2>
+          <p>
+            Tell us about your business challenges and let's explore how
+            technology can help you move forward.
+          </p>
+          <Link to="/contact" className="industries-btn">
+            Start a Conversation <ArrowRight size={18} />
+          </Link>
         </div>
       </section>
     </main>
   );
 }
+
+export default Industries;

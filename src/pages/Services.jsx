@@ -1,131 +1,200 @@
 
-/* FILE: src/pages/Services.jsx */
+// File: FRONTEND/src/pages/Services.jsx
+// Last Updated: 08 December 2026
 
+import { Link } from "react-router-dom";
 import {
+  ArrowRight,
   Code2,
   Smartphone,
+  Database,
   Palette,
   Cloud,
-  ShieldCheck,
   BrainCircuit,
-  Database,
-  Search,
-  ArrowUpRight,
+  CheckCircle2,
+  Layers3,
+  ShieldCheck,
+  Zap,
 } from "lucide-react";
-
-import SectionTitle from "../components/SectionTitle";
-import Button from "../components/Button";
-
 import "./Services.css";
 
 const services = [
   {
-    id: "web-development",
     icon: Code2,
+    number: "01",
     title: "Web Development",
-    description: "Responsive, fast and scalable websites designed to support your business goals.",
-    features: ["Business Websites", "Web Applications", "E-commerce Websites"],
+    description:
+      "Modern, responsive, and high-performing websites designed to strengthen your digital presence and support business growth.",
+    features: [
+      "Business websites",
+      "Custom web applications",
+      "E-commerce development",
+      "Responsive design",
+    ],
+    image: "/images/web-development.jpg",
   },
   {
-    id: "mobile-app-development",
     icon: Smartphone,
-    title: "Mobile App Development",
-    description: "User-friendly mobile applications that deliver smooth experiences across devices.",
-    features: ["Android Applications", "iOS Applications", "Cross-platform Apps"],
+    number: "02",
+    title: "App Development",
+    description:
+      "Intuitive mobile experiences built to connect your business with customers across devices and platforms.",
+    features: [
+      "Mobile application development",
+      "User-friendly interfaces",
+      "Cross-platform solutions",
+      "App maintenance",
+    ],
+    image: "/images/app-development.jpg",
   },
   {
-    id: "ui-ux-design",
-    icon: Palette,
-    title: "UI/UX Design",
-    description: "Modern and intuitive interfaces focused on usability and customer experience.",
-    features: ["UI Design", "UX Research", "Prototyping"],
-  },
-  {
-    id: "cloud-solutions",
-    icon: Cloud,
-    title: "Cloud Solutions",
-    description: "Flexible cloud infrastructure and solutions for growing digital businesses.",
-    features: ["Cloud Integration", "Deployment", "Cloud Management"],
-  },
-  {
-    id: "cybersecurity",
-    icon: ShieldCheck,
-    title: "Cybersecurity",
-    description: "Security-focused practices to help protect applications and business data.",
-    features: ["Security Assessment", "Data Protection", "Application Security"],
-  },
-  {
-    id: "ai-solutions",
-    icon: BrainCircuit,
-    title: "AI Solutions",
-    description: "Smart AI-powered solutions that help automate processes and improve efficiency.",
-    features: ["AI Integration", "Automation", "Intelligent Applications"],
-  },
-  {
-    id: "database-solutions",
     icon: Database,
-    title: "Database Solutions",
-    description: "Structured and reliable database solutions for managing business information.",
-    features: ["Database Design", "Data Management", "Database Optimization"],
+    number: "03",
+    title: "Custom Software",
+    description:
+      "Purpose-built software solutions that simplify workflows, improve efficiency, and address your unique business needs.",
+    features: [
+      "Business management systems",
+      "Workflow automation",
+      "Custom dashboards",
+      "Software integration",
+    ],
+    image: "/images/software-development.jpg",
   },
   {
-    id: "digital-consulting",
-    icon: Search,
-    title: "Digital Consulting",
-    description: "Technology guidance to help businesses plan and improve their digital strategy.",
-    features: ["Technology Consulting", "Digital Strategy", "Technical Planning"],
+    icon: Palette,
+    number: "04",
+    title: "UI/UX Design",
+    description:
+      "Thoughtful digital interfaces that balance visual appeal, accessibility, and seamless user experiences.",
+    features: [
+      "Website design",
+      "App interface design",
+      "Wireframing and prototyping",
+      "User experience research",
+    ],
+    image: "/images/ui-ux-design.jpg",
+  },
+  {
+    icon: Cloud,
+    number: "05",
+    title: "Cloud Solutions",
+    description:
+      "Flexible cloud solutions that help businesses improve accessibility, scalability, and operational reliability.",
+    features: [
+      "Cloud deployment",
+      "Cloud migration planning",
+      "Infrastructure management",
+      "Performance optimization",
+    ],
+    image: "/images/cloud-solutions.jpg",
+  },
+  {
+    icon: BrainCircuit,
+    number: "06",
+    title: "AI Solutions",
+    description:
+      "Practical AI-powered experiences that help automate repetitive tasks and make digital processes smarter.",
+    features: [
+      "AI-powered applications",
+      "Intelligent automation",
+      "Chatbot integration",
+      "Data-driven solutions",
+    ],
+    image: "/images/ai-solutions.jpg",
   },
 ];
 
-export default function Services() {
+const benefits = [
+  {
+    icon: Layers3,
+    title: "Tailored Solutions",
+    description:
+      "Every project is shaped around your goals, requirements, and business priorities.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Quality Focus",
+    description:
+      "We prioritize reliable implementation, thoughtful testing, and maintainable solutions.",
+  },
+  {
+    icon: Zap,
+    title: "Modern Technology",
+    description:
+      "We use suitable modern tools and technologies to build efficient digital products.",
+  },
+];
+
+function Services() {
   return (
     <main className="services-page">
+      {/* Hero */}
       <section className="services-hero">
-        <div className="container">
-          <span>OUR SERVICES</span>
-          <h1>Technology Solutions For Your Business Growth</h1>
+        <div className="services-container services-hero-content">
+          <span className="services-eyebrow">WHAT WE DO</span>
+          <h1>
+            Technology Services
+            <span> Designed for What's Next.</span>
+          </h1>
           <p>
-            From innovative web applications to intelligent digital
-            solutions, we help transform your ideas into reality.
+            From innovative websites to intelligent software, we create digital
+            solutions that help your business move forward.
           </p>
-          <Button href="/contact">Discuss Your Project</Button>
+          <Link to="/contact" className="services-btn services-btn-primary">
+            Discuss Your Project <ArrowRight size={18} />
+          </Link>
         </div>
       </section>
 
-      <section className="all-services section-padding">
-        <div className="container">
-          <SectionTitle
-            eyebrow="WHAT WE OFFER"
-            title="Our Expertise"
-            description="Explore our technology services designed to solve real business challenges."
-          />
+      {/* Services */}
+      <section className="services-section">
+        <div className="services-container">
+          <div className="services-section-heading">
+            <span className="services-eyebrow">OUR EXPERTISE</span>
+            <h2>
+              Digital Solutions for
+              <span> Real Business Needs.</span>
+            </h2>
+            <p>
+              Explore our range of technology services, designed to help
+              transform ideas into practical digital experiences.
+            </p>
+          </div>
 
-          <div className="all-services-grid">
+          <div className="services-grid">
             {services.map((service) => {
               const Icon = service.icon;
 
               return (
-                <article
-                  className="service-detail-card"
-                  id={service.id}
-                  key={service.id}
-                >
-                  <div className="service-detail-icon">
-                    <Icon size={28} />
+                <article className="service-card" key={service.number}>
+                  <div className="service-card-image">
+                    <img src={service.image} alt={service.title} />
+                    <span className="service-card-number">
+                      {service.number}
+                    </span>
                   </div>
 
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
+                  <div className="service-card-content">
+                    <div className="service-card-icon">
+                      <Icon size={25} />
+                    </div>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
 
-                  <ul>
-                    {service.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
+                    <ul>
+                      {service.features.map((feature) => (
+                        <li key={feature}>
+                          <CheckCircle2 size={16} />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
 
-                  <a href="/contact">
-                    Discuss Service <ArrowUpRight size={17} />
-                  </a>
+                    <Link to="/contact" className="service-card-link">
+                      Enquire Now <ArrowRight size={17} />
+                    </Link>
+                  </div>
                 </article>
               );
             })}
@@ -133,30 +202,58 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="services-process section-padding">
-        <div className="container">
-          <SectionTitle
-            eyebrow="OUR APPROACH"
-            title="How We Work"
-            description="A clear process helps us turn your requirements into reliable digital solutions."
-          />
+      {/* Benefits */}
+      <section className="services-benefits">
+        <div className="services-container">
+          <div className="services-section-heading">
+            <span className="services-eyebrow">WHY WORK WITH US</span>
+            <h2>
+              More Than Just
+              <span> Technology.</span>
+            </h2>
+            <p>
+              We focus on understanding your challenges and building solutions
+              that deliver meaningful value.
+            </p>
+          </div>
 
-          <div className="service-steps">
-            <div><span>01</span><h3>Understand</h3><p>We learn about your goals and requirements.</p></div>
-            <div><span>02</span><h3>Plan</h3><p>We define the right strategy and technology.</p></div>
-            <div><span>03</span><h3>Develop</h3><p>We design and build your digital solution.</p></div>
-            <div><span>04</span><h3>Deliver</h3><p>We test and prepare the final product.</p></div>
+          <div className="services-benefit-grid">
+            {benefits.map((benefit) => {
+              const Icon = benefit.icon;
+
+              return (
+                <article className="services-benefit-card" key={benefit.title}>
+                  <div className="services-benefit-icon">
+                    <Icon size={27} />
+                  </div>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.description}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
+      {/* CTA */}
       <section className="services-cta">
-        <div className="container">
-          <h2>Looking For The Right Technology Partner?</h2>
-          <p>Let's discuss your requirements and find the right solution.</p>
-          <Button href="/contact">Get In Touch</Button>
+        <div className="services-container services-cta-content">
+          <span className="services-eyebrow">HAVE A PROJECT IN MIND?</span>
+          <h2>
+            Let's Create Something
+            <span> Worth Building.</span>
+          </h2>
+          <p>
+            Share your idea with us and let's find the right technology
+            solution for your business.
+          </p>
+          <Link to="/contact" className="services-btn services-btn-light">
+            Start Your Project <ArrowRight size={18} />
+          </Link>
         </div>
       </section>
     </main>
   );
 }
+
+export default Services;

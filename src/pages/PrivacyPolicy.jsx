@@ -1,124 +1,143 @@
 
-{/* FILE: src/pages/PrivacyPolicy.jsx */}
+// File: FRONTEND/src/pages/PrivacyPolicy.jsx
+// Last Updated: 08 December 2026
 
-import { ShieldCheck, Lock, Eye, Database } from "lucide-react";
-
+import React from "react";
+import { Link } from "react-router-dom";
+import { ShieldCheck, ArrowRight } from "lucide-react";
 import "./PrivacyPolicy.css";
 
-const policySections = [
-  {
-    icon: Database,
-    title: "1. Information We Collect",
-    content:
-      "When you contact us through our website, you may provide information such as your name, email address, phone number and project details.",
-  },
-  {
-    icon: Eye,
-    title: "2. How We Use Your Information",
-    content:
-      "Information submitted through our contact forms may be used to respond to inquiries, understand project requirements and communicate with you.",
-  },
-  {
-    icon: Lock,
-    title: "3. Data Protection",
-    content:
-      "We aim to protect submitted information using appropriate security practices. However, no method of online transmission or storage is completely secure.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "4. Information Sharing",
-    content:
-      "We do not intend to sell personal information. Information may be shared when necessary to provide a requested service or comply with applicable legal requirements.",
-  },
-];
+const PrivacyPolicy = () => {
+  const sections = [
+    {
+      title: "1. Information We Collect",
+      content:
+        "We may collect information that you voluntarily provide when contacting us, requesting a service, or submitting an inquiry. This may include your name, email address, phone number, company name, and project details.",
+    },
+    {
+      title: "2. How We Use Your Information",
+      content:
+        "We use the information we collect to respond to inquiries, provide our services, communicate project updates, improve our website, and maintain business relationships.",
+    },
+    {
+      title: "3. Data Protection",
+      content:
+        "We take reasonable measures to protect the information shared with us against unauthorized access, alteration, disclosure, or destruction. However, no method of internet transmission or electronic storage is completely secure.",
+    },
+    {
+      title: "4. Sharing of Information",
+      content:
+        "We do not sell your personal information. We may share information with trusted service providers when necessary to operate our business or deliver requested services, subject to appropriate safeguards.",
+    },
+    {
+      title: "5. Cookies and Website Analytics",
+      content:
+        "Our website may use cookies or similar technologies to improve website functionality and understand how visitors interact with our pages. You can manage cookies through your browser settings.",
+    },
+    {
+      title: "6. Third-Party Links",
+      content:
+        "Our website may contain links to third-party websites. We are not responsible for the privacy practices or content of those external websites. We encourage you to review their privacy policies.",
+    },
+    {
+      title: "7. Your Privacy Rights",
+      content:
+        "Depending on applicable laws, you may have rights to request access to, correction of, or deletion of your personal information. You may contact us to make a privacy-related request.",
+    },
+    {
+      title: "8. Changes to This Policy",
+      content:
+        "We may update this Privacy Policy from time to time. Any changes will be published on this page with an updated revision date.",
+    },
+    {
+      title: "9. Contact Us",
+      content:
+        "If you have questions about this Privacy Policy or how your information is handled, please contact us through our Contact page.",
+    },
+  ];
 
-export default function PrivacyPolicy() {
   return (
     <main className="privacy-page">
       <section className="privacy-hero">
-        <div className="container">
-          <span className="section-eyebrow">LEGAL INFORMATION</span>
+        <div className="privacy-hero-glow" />
+
+        <div className="privacy-container privacy-hero-content">
+          <div className="privacy-icon">
+            <ShieldCheck size={34} />
+          </div>
+
+          <span className="privacy-eyebrow">YOUR PRIVACY MATTERS</span>
+
           <h1>
             Privacy <span>Policy</span>
           </h1>
+
           <p>
-            Your privacy matters. Learn how information may be
-            collected, used and protected when you visit our website.
+            Transparency and trust are important to us. Learn how Sparkle
+            Technologies collects, uses, and protects your information.
           </p>
+
+          <span className="privacy-updated">
+            Last Updated: December 08, 2026
+          </span>
         </div>
       </section>
 
       <section className="privacy-content-section">
-        <div className="container privacy-container">
-          <div className="privacy-intro">
-            <div className="privacy-main-icon">
-              <ShieldCheck size={30} />
-            </div>
+        <div className="privacy-container privacy-layout">
+          <aside className="privacy-sidebar">
+            <span className="privacy-sidebar-label">ON THIS PAGE</span>
 
-            <div>
-              <h2>Your Privacy Is Important</h2>
+            {sections.map((section, index) => (
+              <a
+                href={`#privacy-section-${index}`}
+                key={section.title}
+              >
+                {section.title}
+              </a>
+            ))}
+          </aside>
+
+          <div className="privacy-document">
+            <div className="privacy-intro">
+              <h2>Our Commitment to Your Privacy</h2>
               <p>
-                This page explains the general privacy practices
-                intended for the Sparkle Technologies website.
+                Sparkle Technologies respects your privacy and is committed
+                to handling your personal information responsibly. This
+                policy explains our general approach to information
+                collected through our website and business communications.
               </p>
             </div>
-          </div>
 
-          <div className="privacy-sections">
-            {policySections.map((section) => {
-              const Icon = section.icon;
+            {sections.map((section, index) => (
+              <article
+                className="privacy-section"
+                id={`privacy-section-${index}`}
+                key={section.title}
+              >
+                <h3>{section.title}</h3>
+                <p>{section.content}</p>
+              </article>
+            ))}
 
-              return (
-                <article className="privacy-card" key={section.title}>
-                  <div className="privacy-card-icon">
-                    <Icon size={22} />
-                  </div>
+            <div className="privacy-contact-box">
+              <div>
+                <h3>Have a privacy-related question?</h3>
+                <p>
+                  Our team is happy to help with your questions and
+                  concerns.
+                </p>
+              </div>
 
-                  <div>
-                    <h3>{section.title}</h3>
-                    <p>{section.content}</p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <div className="privacy-extra">
-            <h3>5. Cookies and Website Usage</h3>
-            <p>
-              Our website may use cookies or similar technologies
-              to improve website functionality and user experience.
-              Any actual tracking tools should be disclosed here.
-            </p>
-
-            <h3>6. External Links</h3>
-            <p>
-              Our website may contain links to third-party websites.
-              We are not responsible for their privacy practices
-              or content.
-            </p>
-
-            <h3>7. Policy Updates</h3>
-            <p>
-              This policy may be updated as website features,
-              business practices or applicable requirements change.
-            </p>
-
-            <h3>8. Contact Us</h3>
-            <p>
-              If you have questions about this Privacy Policy,
-              contact us at hello@sparkletechnologies.com.
-            </p>
-          </div>
-
-          <div className="privacy-disclaimer">
-            <strong>Important:</strong> This is a sample policy for
-            website development. Review and customize it according
-            to your actual data collection practices and applicable laws
-            before publishing.
+              <Link to="/contact" className="privacy-contact-link">
+                Contact Us <ArrowRight size={17} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
     </main>
   );
-}
+};
+
+export default PrivacyPolicy;

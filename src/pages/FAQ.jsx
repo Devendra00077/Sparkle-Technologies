@@ -1,143 +1,203 @@
 
-{/* FILE: src/pages/FAQ.jsx */}
+// File: FRONTEND/src/pages/FAQ.jsx
+// Last Updated: 08 December 2026
 
 import { useState } from "react";
-import { Plus, Minus, MessageCircle } from "lucide-react";
-
-import SectionTitle from "../components/SectionTitle";
-import Button from "../components/Button";
+import { Link } from "react-router-dom";
+import { Plus, Minus, ArrowRight, MessageCircle } from "lucide-react";
 import "./FAQ.css";
 
-const faqData = [
+const faqGroups = [
   {
-    question: "What services does Sparkle Technologies provide?",
-    answer:
-      "We focus on web development, mobile app development, UI/UX design, cloud solutions, AI solutions and other digital technology services.",
+    title: "General Questions",
+    questions: [
+      {
+        question: "What does Sparkle Technologies do?",
+        answer:
+          "Sparkle Technologies focuses on digital solutions including website development, mobile application development, custom software, UI/UX design, cloud solutions, and AI-powered services.",
+      },
+      {
+        question: "What types of businesses do you work with?",
+        answer:
+          "We aim to work with startups, small businesses, and growing organizations across different industries. Our solutions are planned around each project's goals and requirements.",
+      },
+      {
+        question: "Can I discuss an idea before starting a project?",
+        answer:
+          "Absolutely. You can contact our team to discuss your idea, goals, and requirements before deciding on the next steps.",
+      },
+    ],
   },
   {
-    question: "How does the project development process work?",
-    answer:
-      "Our suggested process includes understanding your requirements, planning the solution, designing the interface, development, testing and deployment.",
+    title: "Services & Development",
+    questions: [
+      {
+        question: "What types of websites can you develop?",
+        answer:
+          "We can help plan and develop business websites, portfolio websites, landing pages, e-commerce experiences, and custom web applications based on project requirements.",
+      },
+      {
+        question: "Do you develop mobile applications?",
+        answer:
+          "Mobile application development is one of our service areas. The platform, features, and technical approach depend on your application requirements.",
+      },
+      {
+        question: "Can you build custom software for my business?",
+        answer:
+          "Yes. Custom software solutions can be planned around your business workflows, operational needs, and specific functionality requirements.",
+      },
+      {
+        question: "Can you redesign an existing website?",
+        answer:
+          "Yes. An existing website can be reviewed for design, usability, responsiveness, and performance before planning a suitable redesign.",
+      },
+    ],
   },
   {
-    question: "Can you build custom websites and applications?",
-    answer:
-      "Yes. We can plan custom website and application solutions based on your business requirements and project goals.",
+    title: "Pricing & Project Timeline",
+    questions: [
+      {
+        question: "How much does a website or application cost?",
+        answer:
+          "Project costs depend on scope, features, complexity, integrations, and timeline. Contact us with your requirements to discuss an appropriate estimate.",
+      },
+      {
+        question: "How long does a project take?",
+        answer:
+          "Timelines vary depending on the project's size and complexity. A clearer estimate can be discussed after understanding your requirements.",
+      },
+      {
+        question: "Do you provide project updates?",
+        answer:
+          "Project communication and update frequency can be discussed and agreed upon during the planning stage.",
+      },
+    ],
   },
   {
-    question: "How much does a website or application cost?",
-    answer:
-      "The cost depends on project complexity, features, design requirements and development time. Contact us to discuss your project.",
-  },
-  {
-    question: "How long does it take to complete a project?",
-    answer:
-      "The timeline depends on the size and complexity of the project. A timeline can be discussed after understanding your requirements.",
-  },
-  {
-    question: "Do you provide support after project delivery?",
-    answer:
-      "Post-delivery support and maintenance can be discussed and included according to the project requirements.",
-  },
-  {
-    question: "Can I apply for an internship?",
-    answer:
-      "You can explore the Careers page for sample role listings and contact us to express your interest in internship opportunities.",
-  },
-  {
-    question: "How can I contact Sparkle Technologies?",
-    answer:
-      "You can reach us through the Contact page using the inquiry form or the contact details listed there.",
+    title: "Support & Careers",
+    questions: [
+      {
+        question: "Do you provide support after project delivery?",
+        answer:
+          "Support and maintenance requirements can be discussed as part of your project scope and delivery plan.",
+      },
+      {
+        question: "How can I apply for a career opportunity?",
+        answer:
+          "Visit our Careers page to explore career interest areas and contact us with your resume and professional details.",
+      },
+      {
+        question: "How can I contact your team?",
+        answer:
+          "You can use our Contact page to share your project requirements or general inquiry. Our team can then review your message and respond.",
+      },
+    ],
   },
 ];
 
-export default function FAQ() {
-  const [activeIndex, setActiveIndex] = useState(0);
+function FAQ() {
+  const [openQuestion, setOpenQuestion] = useState("0-0");
 
-  const toggleFAQ = (index) => {
-    setActiveIndex(activeIndex === index ? null : index);
+  const toggleQuestion = (id) => {
+    setOpenQuestion((current) => (current === id ? null : id));
   };
 
   return (
     <main className="faq-page">
       <section className="faq-hero">
-        <div className="container">
-          <span className="section-eyebrow">HELP & SUPPORT</span>
-
+        <div className="faq-container faq-hero-content">
+          <span className="faq-eyebrow">HELP & INFORMATION</span>
           <h1>
-            Frequently Asked <span>Questions.</span>
+            Frequently Asked
+            <span> Questions.</span>
           </h1>
-
           <p>
-            Find answers to common questions about our services,
-            development process and working approach.
+            Find answers to common questions about our services, project
+            process, pricing, and how to get started with Sparkle Technologies.
           </p>
+          <a href="#faq-content" className="faq-primary-btn">
+            Find Your Answer <ArrowRight size={18} />
+          </a>
+        </div>
+        <div className="faq-hero-orb faq-orb-one" />
+        <div className="faq-hero-orb faq-orb-two" />
+      </section>
 
-          <Button href="#faq-list">Explore FAQs</Button>
+      <section className="faq-content-section" id="faq-content">
+        <div className="faq-container">
+          <div className="faq-section-heading">
+            <span className="faq-eyebrow">GOT QUESTIONS?</span>
+            <h2>Everything You Need to Know</h2>
+            <p>
+              Browse the questions below. Select any question to view its
+              answer.
+            </p>
+          </div>
+
+          <div className="faq-groups">
+            {faqGroups.map((group, groupIndex) => (
+              <div className="faq-group" key={group.title}>
+                <h3 className="faq-group-title">{group.title}</h3>
+
+                <div className="faq-list">
+                  {group.questions.map((item, questionIndex) => {
+                    const questionId = `${groupIndex}-${questionIndex}`;
+                    const isOpen = openQuestion === questionId;
+
+                    return (
+                      <article
+                        className={`faq-item ${isOpen ? "active" : ""}`}
+                        key={item.question}
+                      >
+                        <button
+                          className="faq-question"
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => toggleQuestion(questionId)}
+                        >
+                          <span>{item.question}</span>
+                          <span className="faq-toggle-icon">
+                            {isOpen ? (
+                              <Minus size={19} />
+                            ) : (
+                              <Plus size={19} />
+                            )}
+                          </span>
+                        </button>
+
+                        {isOpen && (
+                          <div className="faq-answer">
+                            <p>{item.answer}</p>
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="faq-section section-padding" id="faq-list">
-        <div className="container faq-layout">
-          <div className="faq-intro">
-            <SectionTitle
-              eyebrow="GOT QUESTIONS?"
-              title="We're Here to Help"
-              description="Explore the answers below. If you still have questions, feel free to contact our team."
-              align="left"
-            />
-
-            <div className="faq-help-card">
-              <div className="faq-help-icon">
-                <MessageCircle size={25} />
-              </div>
-
-              <h3>Still Have Questions?</h3>
-
-              <p>
-                Can't find the answer you're looking for?
-                Send us your question.
-              </p>
-
-              <Button href="/contact">Contact Us</Button>
-            </div>
+      <section className="faq-contact-section">
+        <div className="faq-container faq-contact-content">
+          <div className="faq-contact-icon">
+            <MessageCircle size={30} />
           </div>
-
-          <div className="faq-list">
-            {faqData.map((faq, index) => {
-              const isOpen = activeIndex === index;
-
-              return (
-                <article
-                  className={`faq-item ${isOpen ? "faq-active" : ""}`}
-                  key={faq.question}
-                >
-                  <button
-                    type="button"
-                    className="faq-question"
-                    onClick={() => toggleFAQ(index)}
-                    aria-expanded={isOpen}
-                  >
-                    <span>{faq.question}</span>
-
-                    {isOpen ? (
-                      <Minus size={20} />
-                    ) : (
-                      <Plus size={20} />
-                    )}
-                  </button>
-
-                  {isOpen && (
-                    <div className="faq-answer">
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
+          <span className="faq-eyebrow">STILL HAVE QUESTIONS?</span>
+          <h2>Can't Find the Answer You're Looking For?</h2>
+          <p>
+            Tell us what you'd like to know. We're happy to help you understand
+            our services and explore your project requirements.
+          </p>
+          <Link to="/contact" className="faq-primary-btn">
+            Contact Our Team <ArrowRight size={18} />
+          </Link>
         </div>
       </section>
     </main>
   );
 }
+
+export default FAQ;

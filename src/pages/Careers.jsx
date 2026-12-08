@@ -1,110 +1,167 @@
 
-{/* FILE: src/pages/Careers.jsx */}
+// File: FRONTEND/src/pages/Careers.jsx
+// Last Updated: 08 December 2026
 
+import { Link } from "react-router-dom";
 import {
   Users,
-  Rocket,
-  GraduationCap,
+  Lightbulb,
+  TrendingUp,
   HeartHandshake,
+  Code2,
+  Palette,
   BriefcaseBusiness,
-  MapPin,
-  Clock,
-  ArrowUpRight,
+  ArrowRight,
+  CheckCircle2,
+  Mail,
 } from "lucide-react";
-
-import SectionTitle from "../components/SectionTitle";
-import Button from "../components/Button";
 import "./Careers.css";
 
 const benefits = [
   {
-    icon: Rocket,
-    title: "Growth Opportunities",
-    description:
-      "Learn new technologies and develop your professional skills.",
-  },
-  {
-    icon: GraduationCap,
+    icon: Lightbulb,
     title: "Continuous Learning",
     description:
-      "Improve your knowledge through practical learning and collaboration.",
+      "Explore new technologies, develop your skills, and keep learning through meaningful projects.",
   },
   {
     icon: Users,
     title: "Collaborative Culture",
     description:
-      "Work together, share ideas and solve meaningful challenges.",
+      "Work with people who value teamwork, open communication, and sharing ideas.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Career Growth",
+    description:
+      "Build your experience through challenging work and opportunities to take ownership.",
   },
   {
     icon: HeartHandshake,
     title: "Supportive Environment",
     description:
-      "Build confidence in an environment focused on teamwork and growth.",
+      "Be part of a respectful environment where contributions and fresh perspectives matter.",
   },
 ];
 
-const openings = [
+const roles = [
   {
-    title: "Frontend Developer Intern",
-    type: "Internship",
-    location: "India",
-    experience: "Fresher",
-    skills: ["HTML", "CSS", "JavaScript", "React.js"],
+    icon: Code2,
+    title: "Frontend Developer",
+    type: "Career Interest",
+    description:
+      "Build responsive and engaging user interfaces using modern frontend technologies.",
+    skills: ["HTML", "CSS", "JavaScript", "React"],
   },
   {
-    title: "Backend Developer Intern",
-    type: "Internship",
-    location: "India",
-    experience: "Fresher",
-    skills: ["Node.js", "Express.js", "MongoDB", "REST API"],
+    icon: Code2,
+    title: "Backend Developer",
+    type: "Career Interest",
+    description:
+      "Develop application logic, APIs, and reliable backend systems.",
+    skills: ["Node.js", "Python", "Databases", "APIs"],
   },
   {
-    title: "UI/UX Design Intern",
-    type: "Internship",
-    location: "India",
-    experience: "Fresher",
-    skills: ["Figma", "Wireframing", "Prototyping"],
+    icon: Palette,
+    title: "UI/UX Designer",
+    type: "Career Interest",
+    description:
+      "Create intuitive digital experiences through research, wireframes, and interface design.",
+    skills: ["Figma", "UI Design", "UX Research", "Prototyping"],
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Digital Marketing Specialist",
+    type: "Career Interest",
+    description:
+      "Support digital growth through content, marketing strategy, and online campaigns.",
+    skills: ["SEO", "Content", "Analytics", "Marketing"],
   },
 ];
 
-export default function Careers() {
+const hiringSteps = [
+  {
+    number: "01",
+    title: "Share Your Profile",
+    description: "Send us your resume and a short introduction.",
+  },
+  {
+    number: "02",
+    title: "Initial Discussion",
+    description: "We learn about your experience, interests, and goals.",
+  },
+  {
+    number: "03",
+    title: "Skills Evaluation",
+    description: "We discuss your relevant skills and practical experience.",
+  },
+  {
+    number: "04",
+    title: "Next Steps",
+    description: "We communicate the outcome and possible next steps.",
+  },
+];
+
+function Careers() {
+  const applicationEmail = "careers@sparkletechnologies.com";
+
   return (
     <main className="careers-page">
       <section className="careers-hero">
-        <div className="container">
-          <span className="section-eyebrow">CAREERS AT SPARKLE</span>
-
+        <div className="careers-container careers-hero-content">
+          <span className="careers-eyebrow">CAREERS AT SPARKLE TECHNOLOGIES</span>
           <h1>
-            Build Your Future. <span>Grow With Us.</span>
+            Build Your Future.
+            <span> Create What's Next.</span>
           </h1>
-
           <p>
-            Explore opportunities to learn, collaborate and build
-            meaningful digital experiences.
+            Great technology starts with great people. Bring your ideas,
+            curiosity, and passion for innovation to a team that believes in
+            building meaningful digital experiences.
           </p>
+          <a href="#opportunities" className="careers-primary-btn">
+            Explore Career Areas <ArrowRight size={18} />
+          </a>
+        </div>
+        <div className="careers-hero-circle careers-circle-one" />
+        <div className="careers-hero-circle careers-circle-two" />
+      </section>
 
-          <Button href="#openings">Explore Opportunities</Button>
+      <section className="careers-intro-section">
+        <div className="careers-container careers-intro-grid">
+          <div>
+            <span className="careers-eyebrow">GROW WITH US</span>
+            <h2>Bring Your Talent. Make an Impact.</h2>
+          </div>
+          <p>
+            At Sparkle Technologies, we believe that people grow when they
+            have opportunities to explore, create, and contribute. We value
+            fresh ideas, practical thinking, and a passion for solving
+            problems through technology.
+          </p>
         </div>
       </section>
 
-      <section className="careers-benefits section-padding">
-        <div className="container">
-          <SectionTitle
-            eyebrow="WHY JOIN US"
-            title="Grow Your Career With Us"
-            description="A workplace should help people learn, contribute and grow professionally."
-          />
+      <section className="careers-benefits-section">
+        <div className="careers-container">
+          <div className="careers-section-heading">
+            <span className="careers-eyebrow">LIFE AT SPARKLE</span>
+            <h2>A Place to Learn, Create & Grow</h2>
+            <p>
+              We aim to create an environment where people can do meaningful
+              work and continue developing professionally.
+            </p>
+          </div>
 
-          <div className="career-benefit-grid">
+          <div className="careers-benefits-grid">
             {benefits.map((benefit) => {
               const Icon = benefit.icon;
 
               return (
-                <article className="career-benefit-card" key={benefit.title}>
-                  <div className="career-benefit-icon">
-                    <Icon size={26} />
+                <article className="careers-benefit-card" key={benefit.title}>
+                  <div className="careers-card-icon">
+                    <Icon size={27} />
                   </div>
-
                   <h3>{benefit.title}</h3>
                   <p>{benefit.description}</p>
                 </article>
@@ -114,73 +171,105 @@ export default function Careers() {
         </div>
       </section>
 
-      <section className="career-openings section-padding" id="openings">
-        <div className="container">
-          <SectionTitle
-            eyebrow="OPPORTUNITIES"
-            title="Explore Career Opportunities"
-            description="These are sample role listings for the website design. They are not confirmed vacancies."
-          />
+      <section className="careers-opportunities-section" id="opportunities">
+        <div className="careers-container">
+          <div className="careers-section-heading">
+            <span className="careers-eyebrow">EXPLORE YOUR POTENTIAL</span>
+            <h2>Career Areas</h2>
+            <p>
+              Explore the areas where your skills and interests could
+              contribute to our digital projects.
+            </p>
+          </div>
 
-          <div className="career-job-list">
-            {openings.map((job) => (
-              <article className="career-job-card" key={job.title}>
-                <div className="career-job-main">
-                  <div className="career-job-icon">
-                    <BriefcaseBusiness size={24} />
-                  </div>
+          <div className="careers-roles-grid">
+            {roles.map((role) => {
+              const Icon = role.icon;
 
-                  <div>
-                    <h3>{job.title}</h3>
-
-                    <div className="career-job-meta">
-                      <span>
-                        <Clock size={14} />
-                        {job.type}
-                      </span>
-
-                      <span>
-                        <MapPin size={14} />
-                        {job.location}
-                      </span>
-
-                      <span>{job.experience}</span>
+              return (
+                <article className="careers-role-card" key={role.title}>
+                  <div className="careers-role-top">
+                    <div className="careers-card-icon">
+                      <Icon size={25} />
                     </div>
+                    <span className="careers-role-type">{role.type}</span>
                   </div>
-                </div>
+                  <h3>{role.title}</h3>
+                  <p>{role.description}</p>
+                  <div className="careers-skill-tags">
+                    {role.skills.map((skill) => (
+                      <span key={skill}>{skill}</span>
+                    ))}
+                  </div>
+                  <a
+                    className="careers-role-link"
+                    href={`mailto:${applicationEmail}?subject=${encodeURIComponent(
+                      `Career Interest - ${role.title}`
+                    )}`}
+                  >
+                    Express Interest <ArrowRight size={16} />
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+          <p className="careers-note">
+            These are career interest areas, not confirmed active vacancies.
+            Contact us to ask about current opportunities.
+          </p>
+        </div>
+      </section>
 
-                <div className="career-job-skills">
-                  {job.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
+      <section className="careers-process-section">
+        <div className="careers-container">
+          <div className="careers-section-heading">
+            <span className="careers-eyebrow">HOW IT WORKS</span>
+            <h2>Our Application Process</h2>
+            <p>
+              A simple introduction helps us understand your background and
+              explore possible opportunities together.
+            </p>
+          </div>
 
-                <a
-                  href={`mailto:hello@sparkletechnologies.com?subject=${encodeURIComponent(
-                    `Application for ${job.title}`
-                  )}`}
-                  className="career-apply-link"
-                >
-                  Apply Now <ArrowUpRight size={17} />
-                </a>
+          <div className="careers-process-grid">
+            {hiringSteps.map((step) => (
+              <article className="careers-process-card" key={step.number}>
+                <span>{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <CheckCircle2 size={20} />
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="careers-cta">
-        <div className="container">
-          <h2>Don't See the Right Role?</h2>
+      <section className="careers-cta-section">
+        <div className="careers-container careers-cta-content">
+          <div className="careers-cta-icon">
+            <Mail size={30} />
+          </div>
+          <span className="careers-eyebrow">LET'S CONNECT</span>
+          <h2>Don't See Your Role? We'd Still Love to Hear From You.</h2>
           <p>
-            You can reach out to us and share your skills and interests.
+            Share your resume, skills, and the kind of work you're interested
+            in. Our team can review your profile for possible opportunities.
           </p>
-
-          <Button href="/contact" variant="outline">
-            Contact Us
-          </Button>
+          <a
+            href={`mailto:${applicationEmail}?subject=${encodeURIComponent(
+              "Career Inquiry"
+            )}`}
+            className="careers-primary-btn"
+          >
+            Send Your Profile <ArrowRight size={18} />
+          </a>
+          <span className="careers-email-note">
+            {applicationEmail}
+          </span>
         </div>
       </section>
     </main>
   );
 }
+
+export default Careers;

@@ -1,40 +1,63 @@
 
 :root {
   /* Brand Colors */
-  --primary: #2563EB;
-  --primary-dark: #1D4ED8;
-  --secondary: #38BDF8;
-  --dark: #101827;
-  --dark-light: #1E293B;
+  --primary: #E87532;
+  --primary-dark: #C95D22;
+  --secondary: #FFAA65;
 
-  /* Background Colors */
+  /* Dark Theme */
+  --dark: #17100D;
+  --dark-light: #281811;
+  --dark-card: #302017;
+
+  /* Light Theme */
   --white: #FFFFFF;
-  --light-bg: #F8FAFC;
-  --gray-bg: #F1F5F9;
+  --cream: #F7F0E8;
+  --light-bg: #FCF8F4;
+  --gray-bg: #F1E8DF;
 
   /* Text Colors */
-  --text-dark: #101827;
-  --text-gray: #64748B;
-  --text-light: #94A3B8;
+  --text-dark: #21150F;
+  --text-gray: #79675C;
+  --text-light: #B5A398;
+  --text-white: #FFF8F2;
 
-  /* Border */
-  --border-color: #E2E8F0;
-
-  /* Typography */
+  /* Professional Fonts */
+  --font-heading: 'Manrope', sans-serif;
   --font-primary: 'Inter', sans-serif;
 
   /* Layout */
   --container-width: 1200px;
+  --section-padding: 100px;
 
   /* Border Radius */
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Borders */
+  --border-color: rgba(232, 117, 50, 0.18);
+  --border-dark: rgba(255, 255, 255, 0.12);
 
   /* Shadows */
-  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 5px 18px rgba(23, 16, 13, 0.08);
+  --shadow-md: 0 12px 35px rgba(23, 16, 13, 0.14);
+  --shadow-orange: 0 12px 40px rgba(232, 117, 50, 0.20);
 
-  /* Transitions */
+  /* Gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #E87532,
+    #FFAA65
+  );
+
+  --gradient-dark: linear-gradient(
+    135deg,
+    #17100D,
+    #302017
+  );
+
+  /* Animation */
   --transition: all 0.3s ease;
 }

@@ -1,82 +1,89 @@
-
-/* FILE: src/components/Navbar.jsx */
+// File: FRONTEND/src/components/Navbar.jsx
+// Last Updated: 08 December 2026
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import {
-  Menu,
-  X,
-  ArrowUpRight,
-  Sparkles,
-} from "lucide-react";
-
+import { Link, NavLink } from "react-router-dom";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import "./Navbar.css";
 
-const navigation = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Our Projects", href: "/projects" },
-  { label: "Contact Us", href: "/contact" },
-];
-
-export default function Navbar() {
+const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
+
+  const navLinks = [
+    { label: "Home", to: "/" },
+    { label: "About", to: "/about" },
+    { label: "Services", to: "/services" },
+    { label: "Projects", to: "/projects" },
+    { label: "Technologies", to: "/technologies" },
+    { label: "Industries", to: "/industries" },
+    { label: "Careers", to: "/careers" },
+    { label: "FAQ", to: "/faq" },
+  ];
 
   return (
-    <header className="site-header">
-      <nav className="navbar container">
+    <header className="site-navbar">
+      <div className="navbar-container">
 
-        {/* Logo */}
-        <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          <span className="logo-icon">
-            <Sparkles size={25} />
-          </span>
+       
+{/* WEBSITE LOGO + COMPANY NAME */}
+<Link to="/" className="navbar-logo" onClick={closeMenu}>
+  <img
+    src="/images/ST-logo-2.png"
+    alt="Sparkle Technologies Logo"
+  />
 
-          <span className="logo-text">
-            SPARKLE
-            <small>TECHNOLOGIES</small>
-          </span>
-        </Link>
+  <span className="logo-text">
+    SPARKLE
+    <small>TECHNOLOGIES</small>
+  </span>
+</Link>
 
-        {/* Mobile Menu Button */}
+
+        {/* MOBILE MENU BUTTON */}
         <button
-          className="mobile-menu-button"
+          className="navbar-menu-toggle"
+          type="button"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          {menuOpen ? <X size={25} /> : <Menu size={25} />}
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
-        {/* Navigation Links */}
-        <div className={`navbar-menu ${menuOpen ? "active" : ""}`}>
-          {navigation.map((item) => (
-            <div className="nav-item" key={item.label}>
-              <Link
-                to={item.href}
-                className="nav-link"
-                onClick={closeMenu}
-              >
-                {item.label}
-              </Link>
-            </div>
+        {/* NAVIGATION LINKS */}
+        <nav
+          className={`navbar-links ${menuOpen ? "active" : ""}`}
+          aria-label="Main navigation"
+        >
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.label}
+              to={link.to}
+              end={link.to === "/"}
+              onClick={closeMenu}
+              className={({ isActive }) =>
+                isActive ? "nav-link active-link" : "nav-link"
+              }
+            >
+              {link.label}
+            </NavLink>
           ))}
 
-          {/* CTA Button */}
+          {/* CONTACT BUTTON */}
           <Link
             to="/contact"
-            className="navbar-cta"
+            className="navbar-contact-link"
             onClick={closeMenu}
           >
-            Let's Talk <ArrowUpRight size={17} />
+            Let's Talk <ArrowUpRight size={16} />
           </Link>
-        </div>
-      </nav>
+        </nav>
+
+      </div>
     </header>
   );
-}
+};
+
+export default Navbar;
