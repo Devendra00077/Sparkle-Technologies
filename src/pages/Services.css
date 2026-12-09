@@ -1,6 +1,6 @@
 
 /* File: FRONTEND/src/pages/Services.css */
-/* Last Updated: 08 December 2026 */
+/* Last Updated: 09 December 2026 */
 
 .services-page {
   --services-bg: #21140f;
@@ -9,6 +9,7 @@
   --services-orange-light: #f09a58;
   --services-cream: #f5eadc;
   --services-muted: #bca99a;
+
   background: var(--services-bg);
   color: var(--services-cream);
   overflow: hidden;
@@ -54,8 +55,14 @@
   min-height: 490px;
   display: flex;
   align-items: center;
+
+  /* RGBA decorative overlay opacity set to zero */
   background:
-    radial-gradient(circle at 78% 45%, rgba(217, 119, 54, 0.2), transparent 35%),
+    radial-gradient(
+      circle at 78% 45%,
+      rgba(217, 119, 54, 0),
+      transparent 35%
+    ),
     linear-gradient(110deg, #21140f, #392316 65%, #24150f);
 }
 
@@ -66,11 +73,12 @@
   top: 18%;
   width: 240px;
   height: 240px;
-  border: 1px solid rgba(240, 154, 88, 0.25);
+  border: 1px solid rgba(240, 154, 88, 0);
   border-radius: 50%;
   box-shadow:
-    0 0 0 30px rgba(240, 154, 88, 0.04),
-    0 0 0 60px rgba(240, 154, 88, 0.025);
+    0 0 0 30px rgba(240, 154, 88, 0),
+    0 0 0 60px rgba(240, 154, 88, 0);
+  pointer-events: none;
 }
 
 .services-hero-content {
@@ -147,20 +155,83 @@
   line-height: 1.8;
 }
 
-/* Service cards */
+/* Services marquee */
 
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+.services-marquee,
+.services-benefits-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
 }
 
+.services-grid.marquee-track,
+.services-benefit-grid.marquee-track {
+  display: flex;
+  width: max-content;
+  grid-template-columns: none;
+  gap: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.services-marquee-group,
+.services-benefit-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 24px;
+  padding-right: 24px;
+}
+
+/* Right to left infinite animation */
+
+.services-grid.marquee-track {
+  animation: servicesScrollLeft 48s linear infinite;
+}
+
+.services-benefit-grid.marquee-track {
+  animation: benefitsScrollLeft 35s linear infinite;
+}
+
+@keyframes servicesScrollLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes benefitsScrollLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Pause when user hovers */
+
+.services-marquee:hover .marquee-track,
+.services-benefits-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Service cards */
+
 .service-card {
+  flex: 0 0 clamp(290px, 30vw, 365px);
+  min-width: 0;
   overflow: hidden;
   border-radius: 12px;
   background: var(--services-card);
   border: 1px solid rgba(240, 154, 88, 0.13);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .service-card:hover {
@@ -272,18 +343,16 @@
   background: #2b1b13;
 }
 
-.services-benefit-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
 .services-benefit-card {
+  flex: 0 0 clamp(270px, 28vw, 340px);
+  min-width: 0;
   padding: 32px;
   border: 1px solid rgba(240, 154, 88, 0.15);
   border-radius: 12px;
   background: linear-gradient(145deg, #38251a, #2b1b13);
-  transition: 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .services-benefit-card:hover {
@@ -317,11 +386,22 @@
 /* CTA */
 
 .services-cta {
+  position: relative;
+  overflow: hidden;
   padding: 95px 0;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 0%, rgba(240, 154, 88, 0.2), transparent 55%),
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(240, 154, 88, 0.2),
+      transparent 55%
+    ),
     linear-gradient(120deg, #6e351b, #3b2116 65%, #281810);
+}
+
+.services-cta-content {
+  position: relative;
+  z-index: 1;
 }
 
 .services-cta-content h2 {
@@ -350,27 +430,50 @@
   transform: translateY(-3px);
 }
 
+/* Scroll reveal animations */
+
+.services-page [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 850ms ease,
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.services-page [data-reveal="from-left"] {
+  transform: translate3d(-65px, 0, 0);
+}
+
+.services-page [data-reveal="from-right"] {
+  transform: translate3d(65px, 0, 0);
+}
+
+.services-page [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* Responsive */
 
 @media (max-width: 992px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .services-benefit-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .services-hero::after {
     right: 5%;
     width: 170px;
     height: 170px;
   }
+
+  .service-card {
+    flex-basis: 320px;
+  }
+
+  .services-benefit-card {
+    flex-basis: 290px;
+  }
 }
 
 @media (max-width: 650px) {
   .services-container {
-    width: min(100% - 36px, 540px);
+    width: min(calc(100% - 36px), 540px);
   }
 
   .services-hero {
@@ -407,9 +510,8 @@
     letter-spacing: -1px;
   }
 
-  .services-grid,
-  .services-benefit-grid {
-    grid-template-columns: 1fr;
+  .service-card {
+    flex-basis: min(82vw, 340px);
   }
 
   .service-card-content > p {
@@ -421,19 +523,66 @@
   }
 
   .services-benefit-card {
+    flex-basis: min(78vw, 310px);
     padding: 27px;
+  }
+
+  .services-marquee-group,
+  .services-benefit-group {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .services-grid.marquee-track {
+    animation-duration: 42s;
+  }
+
+  .services-benefit-grid.marquee-track {
+    animation-duration: 32s;
   }
 
   .services-cta {
     padding: 70px 0;
   }
+
+  .services-page [data-reveal="from-left"] {
+    transform: translate3d(-35px, 0, 0);
+  }
+
+  .services-page [data-reveal="from-right"] {
+    transform: translate3d(35px, 0, 0);
+  }
 }
 
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
-  .services-page *,
-  .services-page *::before,
-  .services-page *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .services-page [data-reveal],
+  .services-page [data-reveal].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .services-page .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .services-page .services-marquee-group[aria-hidden="true"],
+  .services-page .services-benefit-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .services-page .services-marquee-group,
+  .services-page .services-benefit-group {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .services-page .service-card,
+  .services-page .services-benefit-card {
+    flex: 1 1 260px;
   }
 }

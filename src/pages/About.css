@@ -1,4 +1,8 @@
 
+/* File: FRONTEND/src/pages/About.css
+   Last Updated: 09 December 2026
+*/
+
 .about-page {
   --about-bg: #21140f;
   --about-bg-light: #2d1c14;
@@ -62,10 +66,12 @@
   display: flex;
   align-items: center;
   background:
-    linear-gradient(90deg,
-     rgba(19, 14, 14, 0.373) 0%,
-     rgba(155, 57, 15, 0.301) 53%, 
-     rgba(35, 19, 12, 0.219) 100%),
+    linear-gradient(
+      90deg,
+      rgba(19, 14, 14, 0) 0%,
+      rgba(155, 57, 15, 0) 53%,
+      rgba(35, 19, 12, 0) 100%
+    ),
     url("/images/about.jpg") center / cover no-repeat,
     #24150f;
 }
@@ -75,7 +81,7 @@
   inset: 0;
   background: radial-gradient(
     circle at 80% 50%,
-    rgba(217, 119, 54, 0.2),
+    rgba(217, 119, 54, 0),
     transparent 40%
   );
   pointer-events: none;
@@ -280,11 +286,7 @@
   background: #2b1b13;
 }
 
-.about-purpose-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
+/* Keep original card styling */
 
 .about-purpose-card {
   padding: 38px;
@@ -332,16 +334,51 @@
   margin-bottom: 0;
 }
 
+/* Mission and Vision Marquee */
+
+.about-purpose-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.about-purpose-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: aboutMissionSlide 38s linear infinite;
+}
+
+.about-purpose-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 24px;
+  padding-right: 24px;
+}
+
+.about-purpose-group .about-purpose-card {
+  flex: 0 0 clamp(310px, 42vw, 520px);
+  min-width: 0;
+}
+
+@keyframes aboutMissionSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.about-purpose-marquee:hover .about-purpose-track {
+  animation-play-state: paused;
+}
+
 /* Values */
 
 .about-values-section {
   background: #21140f;
-}
-
-.about-values-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
 }
 
 .about-value-card {
@@ -388,6 +425,47 @@
 .about-value-card p {
   font-size: 13px;
   margin-bottom: 0;
+}
+
+/* Values Marquee */
+
+.about-values-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.about-values-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: aboutValuesSlide 42s linear infinite;
+}
+
+.about-values-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.about-values-group .about-value-card {
+  flex: 0 0 clamp(245px, 22vw, 285px);
+  min-width: 0;
+}
+
+@keyframes aboutValuesSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.about-values-marquee:hover .about-values-track {
+  animation-play-state: paused;
 }
 
 /* Approach */
@@ -525,6 +603,33 @@
   transform: translateY(-3px);
 }
 
+/* Scroll Reveal Animations */
+
+.about-page [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 850ms ease,
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.about-page [data-reveal="from-left"] {
+  transform: translate3d(-65px, 0, 0);
+}
+
+.about-page [data-reveal="from-right"] {
+  transform: translate3d(65px, 0, 0);
+}
+
+.about-page [data-reveal="from-bottom"] {
+  transform: translate3d(0, 45px, 0);
+}
+
+.about-page [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* Responsive */
 
 @media (max-width: 992px) {
@@ -537,14 +642,18 @@
     gap: 40px;
   }
 
-  .about-values-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .about-intro-image,
   .about-intro-image img {
     min-height: 420px;
     height: 420px;
+  }
+
+  .about-purpose-group .about-purpose-card {
+    flex-basis: 390px;
+  }
+
+  .about-values-group .about-value-card {
+    flex-basis: 270px;
   }
 }
 
@@ -585,8 +694,7 @@
   }
 
   .about-intro-grid,
-  .about-approach-grid,
-  .about-purpose-grid {
+  .about-approach-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
@@ -611,12 +719,31 @@
     padding: 28px;
   }
 
-  .about-values-grid {
-    grid-template-columns: 1fr;
+  .about-purpose-group {
+    gap: 16px;
+    padding-right: 16px;
   }
 
-  .about-value-card {
+  .about-purpose-group .about-purpose-card {
+    flex-basis: 82vw;
+  }
+
+  .about-values-group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .about-values-group .about-value-card {
+    flex-basis: 78vw;
     padding: 24px;
+  }
+
+  .about-purpose-track {
+    animation-duration: 32s;
+  }
+
+  .about-values-track {
+    animation-duration: 36s;
   }
 
   .about-approach-visual {
@@ -638,12 +765,46 @@
   }
 }
 
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
-  .about-page *,
-  .about-page *::before,
-  .about-page *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .about-page [data-reveal],
+  .about-page [data-reveal].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .about-page .about-purpose-track,
+  .about-page .about-values-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .about-page .about-purpose-group[aria-hidden="true"],
+  .about-page .about-values-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .about-page .about-purpose-marquee,
+  .about-page .about-values-marquee {
+    overflow: visible;
+  }
+
+  .about-page .about-purpose-track,
+  .about-page .about-values-track {
+    width: 100%;
+  }
+
+  .about-page .about-purpose-group,
+  .about-page .about-values-group {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .about-page .about-purpose-group .about-purpose-card,
+  .about-page .about-values-group .about-value-card {
+    flex: 1 1 260px;
   }
 }

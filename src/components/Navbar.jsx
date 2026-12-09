@@ -30,7 +30,7 @@ const Navbar = () => {
 {/* WEBSITE LOGO + COMPANY NAME */}
 <Link to="/" className="navbar-logo" onClick={closeMenu}>
   <img
-    src="/images/ST-logo-2.png"
+    src="/images/logo.png"
     alt="Sparkle Technologies Logo"
   />
 

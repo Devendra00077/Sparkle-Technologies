@@ -1,3 +1,7 @@
+// File: FRONTEND/src/pages/Home.jsx
+// Last Updated: 09 December 2026
+
+import { useEffect } from "react";
 
 import {
   ArrowRight,
@@ -28,7 +32,7 @@ import "./Home.css";
 
 
 const HOME_IMAGES = {
-  hero: "/images/hero-1.jpg",
+  hero: "/images/hero.png",
   about: "/images/about.jpg",
   web: "/images/web-development.jpg",
   app: "/images/app-development.jpg",
@@ -196,6 +200,37 @@ function ImageBox({ src, alt, className = "" }) {
 ================================= */
 
 export default function Home() {
+  useEffect(() => {
+    const homePage = document.querySelector(".home-page");
+    if (!homePage) return undefined;
+
+    const revealElements = homePage.querySelectorAll("[data-reveal]");
+
+    if (!("IntersectionObserver" in window)) {
+      revealElements.forEach((element) => element.classList.add("is-visible"));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.16,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    revealElements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="home-page">
 
@@ -212,7 +247,7 @@ export default function Home() {
                     90deg,
                     rgba(23,16,13,0.94) 0%,
                     rgba(23,16,13,0.78) 48%,
-                    rgba(23,16,13,0.35) 100%
+                    rgba(1, 0, 0, 0.23) 100%
                   ),
                   url("${HOME_IMAGES.hero}")
                 `,
@@ -284,7 +319,7 @@ export default function Home() {
 
         <div className="container about-grid">
 
-          <div className="about-image-wrapper">
+          <div className="about-image-wrapper" data-reveal="from-right">
 
             <ImageBox
               src={HOME_IMAGES.about}
@@ -302,7 +337,7 @@ export default function Home() {
 
           </div>
 
-          <div className="about-content">
+          <div className="about-content" data-reveal="from-left">
 
             <span className="section-eyebrow">
               ABOUT SPARKLE TECHNOLOGIES
@@ -378,49 +413,52 @@ export default function Home() {
 
           </div>
 
-          <div className="services-grid">
+          <div className="services-marquee" aria-label="Our services">
+            <div className="services-grid marquee-track">
+              {[false, true].map((isDuplicate) => (
+                <div
+                  className="marquee-group"
+                  key={isDuplicate ? "services-duplicate" : "services-original"}
+                  aria-hidden={isDuplicate ? "true" : undefined}
+                  inert={isDuplicate ? true : undefined}
+                >
+                  {services.map((service, index) => {
+                    const Icon = service.icon;
 
-            {services.map((service, index) => {
-              const Icon = service.icon;
+                    return (
+                      <article className="home-service-card" key={`${service.title}-${index}`}>
+                        <div className="service-image-wrapper">
+                          <ImageBox
+                            src={service.image}
+                            alt={service.title}
+                            className="service-image"
+                          />
 
-              return (
-                <article className="home-service-card" key={service.title}>
+                          <span className="service-number">
+                            0{index + 1}
+                          </span>
+                        </div>
 
-                  <div className="service-image-wrapper">
+                        <div className="service-card-content">
+                          <div className="service-card-icon">
+                            <Icon size={23} />
+                          </div>
 
-                    <ImageBox
-                      src={service.image}
-                      alt={service.title}
-                      className="service-image"
-                    />
+                          <h3>{service.title}</h3>
 
-                    <span className="service-number">
-                      0{index + 1}
-                    </span>
+                          <p>{service.description}</p>
 
-                  </div>
-
-                  <div className="service-card-content">
-
-                    <div className="service-card-icon">
-                      <Icon size={23} />
-                    </div>
-
-                    <h3>{service.title}</h3>
-
-                    <p>{service.description}</p>
-
-                    <a href="/services" className="home-text-link">
-                      Explore Service
-                      <ArrowUpRight size={18} />
-                    </a>
-
-                  </div>
-
-                </article>
-              );
-            })}
-
+                          <a href="/services" className="home-text-link">
+                            Explore Service
+                            <ArrowUpRight size={18} />
+                          </a>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="services-bottom-link">
@@ -443,7 +481,7 @@ export default function Home() {
 
         <div className="container technology-grid">
 
-          <div className="technology-content">
+          <div className="technology-content" data-reveal="from-left">
 
             <span className="section-eyebrow">
               OUR TECHNOLOGY STACK
@@ -466,7 +504,7 @@ export default function Home() {
 
           </div>
 
-          <div className="technology-list">
+          <div className="technology-list" data-reveal="from-right">
 
             {technologies.map((technology, index) => (
               <div className="technology-item" key={technology}>
@@ -513,45 +551,48 @@ export default function Home() {
 
           </div>
 
-          <div className="projects-grid">
+          <div className="projects-marquee" aria-label="Project examples">
+            <div className="projects-grid marquee-track">
+              {[false, true].map((isDuplicate) => (
+                <div
+                  className="marquee-group"
+                  key={isDuplicate ? "projects-duplicate" : "projects-original"}
+                  aria-hidden={isDuplicate ? "true" : undefined}
+                  inert={isDuplicate ? true : undefined}
+                >
+                  {projects.map((project) => (
+                    <article className="home-project-card" key={project.number}>
+                      <div className="project-image-wrapper">
+                        <ImageBox
+                          src={project.image}
+                          alt={project.title}
+                          className="project-image"
+                        />
 
-            {projects.map((project) => (
-              <article className="home-project-card" key={project.number}>
+                        <span className="project-number">
+                          {project.number}
+                        </span>
+                      </div>
 
-                <div className="project-image-wrapper">
+                      <div className="project-content">
+                        <span className="project-category">
+                          {project.category}
+                        </span>
 
-                  <ImageBox
-                    src={project.image}
-                    alt={project.title}
-                    className="project-image"
-                  />
+                        <h3>{project.title}</h3>
 
-                  <span className="project-number">
-                    {project.number}
-                  </span>
+                        <p>{project.description}</p>
 
+                        <a href="/projects" className="home-text-link">
+                          Explore Projects
+                          <ArrowUpRight size={18} />
+                        </a>
+                      </div>
+                    </article>
+                  ))}
                 </div>
-
-                <div className="project-content">
-
-                  <span className="project-category">
-                    {project.category}
-                  </span>
-
-                  <h3>{project.title}</h3>
-
-                  <p>{project.description}</p>
-
-                  <a href="/projects" className="home-text-link">
-                    Explore Projects
-                    <ArrowUpRight size={18} />
-                  </a>
-
-                </div>
-
-              </article>
-            ))}
-
+              ))}
+            </div>
           </div>
 
           <div className="projects-bottom-link">
@@ -590,30 +631,37 @@ export default function Home() {
 
           </div>
 
-          <div className="why-grid">
+          <div className="why-marquee" aria-label="Why choose Sparkle Technologies">
+            <div className="why-grid marquee-track">
+              {[false, true].map((isDuplicate) => (
+                <div
+                  className="marquee-group"
+                  key={isDuplicate ? "reasons-duplicate" : "reasons-original"}
+                  aria-hidden={isDuplicate ? "true" : undefined}
+                  inert={isDuplicate ? true : undefined}
+                >
+                  {reasons.map((reason, index) => {
+                    const Icon = reason.icon;
 
-            {reasons.map((reason, index) => {
-              const Icon = reason.icon;
+                    return (
+                      <article className="why-card" key={reason.title}>
+                        <span className="why-number">
+                          0{index + 1}
+                        </span>
 
-              return (
-                <article className="why-card" key={reason.title}>
+                        <div className="why-icon">
+                          <Icon size={27} />
+                        </div>
 
-                  <span className="why-number">
-                    0{index + 1}
-                  </span>
+                        <h3>{reason.title}</h3>
 
-                  <div className="why-icon">
-                    <Icon size={27} />
-                  </div>
-
-                  <h3>{reason.title}</h3>
-
-                  <p>{reason.description}</p>
-
-                </article>
-              );
-            })}
-
+                        <p>{reason.description}</p>
+                      </article>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
 
         </div>
@@ -626,6 +674,7 @@ export default function Home() {
       <section
         className="home-contact-cta"
         id="contact"
+        data-reveal="from-right"
         style={
           HOME_IMAGES.contact
             ? {
@@ -641,7 +690,7 @@ export default function Home() {
         }
       >
 
-        <div className="container contact-cta-content">
+        <div className="container contact-cta-content" data-reveal="from-left">
 
           <span className="section-eyebrow">
             HAVE AN IDEA? LET'S MAKE IT HAPPEN.
